@@ -1,98 +1,185 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>About Us</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            margin: 0;
-            padding: 0;
-            background-color: #f4f4f4;
-            color: #333;
-        }
-        .container {
-            width: 80%;
-            margin: auto;
-            overflow: hidden;
-        }
-        header {
-            background: #333;
-            color: #fff;
-            padding-top: 30px;
-            min-height: 70px;
-            border-bottom: #77aaff 3px solid;
-        }
-        header h1 {
-            text-align: center;
-        }
-        header a {
-            color: #fff;
-            text-decoration: none;
-            text-transform: uppercase;
-            font-size: 16px;
-        }
-        header ul {
-            padding: 0;
-            list-style: none;
-            text-align: center;
-        }
-        header li {
-            display: inline;
-            padding: 0 20px;
-        }
-        .team-section {
-            text-align: center;
-            padding: 20px 0;
-        }
-        .team-member {
-            margin: 20px 0;
-            background: #fff;
-            padding: 20px;
-            border-radius: 10px;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-        }
-        .team-member img {
-            width: 150px;
-            height: 150px;
-            border-radius: 50%;
-            margin-bottom: 15px;
-        }
-        .team-member h3 {
-            margin: 10px 0;
-            color: #555;
-        }
-        .team-member p {
-            margin: 0;
-            font-size: 14px;
-            color: #777;
-        }
-    </style>
-</head>
-<body>
-    <header>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Giới thiệu — ShopVN</title>
+    <meta name="description" content="Câu chuyện, đội ngũ và các chính sách của ShopVN." />
+    <link rel="icon" href="img/logo.svg" type="image/svg+xml" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+      integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+
+    <link rel="stylesheet" href="assets/css/base.css" />
+    <link rel="stylesheet" href="assets/css/components.css" />
+    <link rel="stylesheet" href="assets/css/layout.css" />
+    <link rel="stylesheet" href="assets/css/pages.css" />
+
+    <!-- Apply the saved theme before first paint to avoid a flash of the wrong one. -->
+    <script>
+      try {
+        var saved = JSON.parse(localStorage.getItem('shopvn:theme'));
+        var theme =
+          saved === 'dark' || saved === 'light'
+            ? saved
+            : matchMedia('(prefers-color-scheme: dark)').matches
+              ? 'dark'
+              : 'light';
+        document.documentElement.dataset.theme = theme;
+      } catch (e) {}
+    </script>
+  </head>
+
+  <body data-page="about">
+    <a class="skip-link" href="#main">Bỏ qua tới nội dung chính</a>
+    <div id="site-header"></div>
+
+    <nav class="breadcrumb" aria-label="Đường dẫn">
+      <ol class="breadcrumb__list container">
+        <li><a href="index.html">Trang chủ</a></li>
+        <li class="breadcrumb__current">Giới thiệu</li>
+      </ol>
+    </nav>
+
+    <main id="main">
+      <section class="about-hero">
         <div class="container">
-            <h1>About Us</h1>
+          <h1 class="about-hero__title">Về ShopVN</h1>
+          <p class="about-hero__text">
+            ShopVN là dự án cửa hàng thời trang trực tuyến, nơi chúng tôi tuyển chọn quần áo,
+            giày dép và phụ kiện từ những thương hiệu đáng tin cậy, với mức giá minh bạch và
+            trải nghiệm mua sắm đơn giản nhất có thể.
+          </p>
         </div>
-    </header>
-    <div class="container">
-        <h2 class="team-section">Meet Our Team</h2>
-        <div class="team-member">
-            <img src="img/att.LX6XAZDOAVi43KC4VXzIPMSGVP0DnzL0GN-bHka8Gvo.jpg" alt="Tran Huynh Manh Dat">
-            <h3>Tran Huynh Manh Dat - CEO</h3>
-            <p>Dat has over 20 years of experience in the industry and leads our company with a vision for innovation.</p>
+      </section>
+
+      <section class="section container">
+        <div class="milestones">
+          <div>
+            <p class="milestone__value">2024</p>
+            <p class="milestone__label">Năm thành lập</p>
+          </div>
+          <div>
+            <p class="milestone__value">24+</p>
+            <p class="milestone__label">Sản phẩm đang bán</p>
+          </div>
+          <div>
+            <p class="milestone__value">15</p>
+            <p class="milestone__label">Thương hiệu hợp tác</p>
+          </div>
+          <div>
+            <p class="milestone__value">30</p>
+            <p class="milestone__label">Ngày đổi trả miễn phí</p>
+          </div>
         </div>
-        <div class="team-member">
-            <img src="img/458288300_1251409519364180_3863734228954816016_n.jpg" alt="Duy Anh">
-            <h3>Duy Anh - CTO</h3>
-            <p>Duy Anh is a tech enthusiast with a passion for developing cutting-edge technology solutions.</p>
+      </section>
+
+      <section class="section container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Đội ngũ <span>của chúng tôi</span></h2>
+            <p class="section-subtitle">Những người xây dựng và vận hành ShopVN</p>
+          </div>
         </div>
-        <div class="team-member">
-            <img src="img/image_50428417.JPG" alt="Quoc Khanh">
-            <h3>Quoc Khanh - CFO</h3>
-            <p>Quoc Khanh oversees our financial operations, ensuring our company's growth and stability.</p>
+
+        <div class="team">
+          <article class="team__card">
+            <img class="team__avatar" src="img/att.LX6XAZDOAVi43KC4VXzIPMSGVP0DnzL0GN-bHka8Gvo.jpg"
+                 alt="Chân dung Trần Huỳnh Mạnh Đạt" loading="lazy" />
+            <h3 class="team__name">Trần Huỳnh Mạnh Đạt</h3>
+            <p class="team__role">Giám đốc điều hành</p>
+            <p class="team__bio">
+              Phụ trách định hướng sản phẩm và quan hệ với các thương hiệu đối tác.
+            </p>
+          </article>
+
+          <article class="team__card">
+            <img class="team__avatar" src="img/458288300_1251409519364180_3863734228954816016_n.jpg"
+                 alt="Chân dung Đào Duy Anh" loading="lazy" />
+            <h3 class="team__name">Đào Duy Anh</h3>
+            <p class="team__role">Giám đốc công nghệ</p>
+            <p class="team__bio">
+              Thiết kế và phát triển toàn bộ website, từ giao diện tới hệ thống dữ liệu.
+            </p>
+          </article>
+
+          <article class="team__card">
+            <img class="team__avatar" src="img/image_50428417.JPG"
+                 alt="Chân dung Quốc Khánh" loading="lazy" />
+            <h3 class="team__name">Quốc Khánh</h3>
+            <p class="team__role">Giám đốc tài chính</p>
+            <p class="team__bio">
+              Quản lý tài chính, kho vận và các chính sách giá của cửa hàng.
+            </p>
+          </article>
         </div>
-    </div>
-</body>
+      </section>
+
+      <section class="section container">
+        <div class="showcase">
+          <div id="giao-hang">
+            <h2 class="showcase__title">Chính sách giao hàng</h2>
+            <p class="text-muted">
+              Đơn hàng được xử lý trong 24 giờ làm việc. Thời gian giao dự kiến 2–4 ngày tại
+              nội thành và 3–7 ngày với các tỉnh thành khác. Miễn phí vận chuyển cho đơn hàng
+              từ 500.000 đ; phí tiêu chuẩn là 30.000 đ.
+            </p>
+          </div>
+
+          <div id="doi-tra">
+            <h2 class="showcase__title">Chính sách đổi trả</h2>
+            <p class="text-muted">
+              Đổi trả miễn phí trong vòng 30 ngày kể từ ngày nhận hàng, với sản phẩm còn nguyên
+              tem mác, chưa qua sử dụng và có hoá đơn kèm theo.
+            </p>
+          </div>
+
+          <div id="bao-mat">
+            <h2 class="showcase__title">Bảo mật thông tin</h2>
+            <p class="text-muted">
+              Thông tin giao hàng chỉ được dùng để xử lý đơn hàng của bạn. Mật khẩu được quản lý
+              bởi Firebase Authentication và không bao giờ được lưu trong mã nguồn website.
+            </p>
+          </div>
+
+          <div id="dieu-khoan">
+            <h2 class="showcase__title">Điều khoản sử dụng</h2>
+            <p class="text-muted">
+              Đây là một dự án học tập. Giá, tồn kho và các đơn hàng đều mang tính minh hoạ,
+              không phát sinh giao dịch thanh toán thật.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="newsletter">
+        <div class="container newsletter__inner">
+          <div>
+            <h2 class="newsletter__title">Đăng ký nhận tin</h2>
+            <p class="newsletter__text">Nhận thông báo khi có hàng mới và ưu đãi giới hạn.</p>
+          </div>
+          <form class="newsletter__form" id="newsletter-form">
+            <label class="sr-only" for="newsletter-email">Email của bạn</label>
+            <input class="newsletter__input" id="newsletter-email" type="email"
+                   placeholder="Nhập email của bạn" required />
+            <button class="btn btn--accent" type="submit">Đăng ký</button>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <div id="site-footer"></div>
+    <script type="module" src="assets/js/app.js"></script>
+  </body>
 </html>

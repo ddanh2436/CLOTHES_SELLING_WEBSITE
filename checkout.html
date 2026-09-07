@@ -1,17 +1,17 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="vi">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Thanh toán — ShopVN</title>
+    <meta name="description" content="Nhập thông tin giao hàng và hoàn tất đơn hàng của bạn tại ShopVN." />
+    <link rel="icon" href="img/logo.svg" type="image/svg+xml" />
 
-    <!--=============== FLATICON ===============-->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap"
       rel="stylesheet"
-    />
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
     />
     <link
       rel="stylesheet"
@@ -20,237 +20,154 @@
       crossorigin="anonymous"
       referrerpolicy="no-referrer"
     />
-    <link rel="stylesheet" href="style.css" />
 
-    <title>Ecommerce Website</title>
+    <link rel="stylesheet" href="assets/css/base.css" />
+    <link rel="stylesheet" href="assets/css/components.css" />
+    <link rel="stylesheet" href="assets/css/layout.css" />
+    <link rel="stylesheet" href="assets/css/pages.css" />
+
+    <!-- Apply the saved theme before first paint to avoid a flash of the wrong one. -->
+    <script>
+      try {
+        var saved = JSON.parse(localStorage.getItem('shopvn:theme'));
+        var theme =
+          saved === 'dark' || saved === 'light'
+            ? saved
+            : matchMedia('(prefers-color-scheme: dark)').matches
+              ? 'dark'
+              : 'light';
+        document.documentElement.dataset.theme = theme;
+      } catch (e) {}
+    </script>
   </head>
-  <body>
-    <header class="header">
-      <div class="header_top">
-        <div class="header_container container">
-          <div class="header_contact">
-            <span>(+84)-1234-56789</span>
 
-            <span>Our location</span>
-          </div>
+  <body data-page="checkout">
+    <a class="skip-link" href="#main">Bỏ qua tới nội dung chính</a>
+    <div id="site-header"></div>
 
-          <p class="header_alert-news">
-            Super Value Deals - Save more with coupons
-          </p>
+    <nav class="breadcrumb" aria-label="Đường dẫn">
+      <ol class="breadcrumb__list container">
+        <li><a href="index.html">Trang chủ</a></li>
+        <li class="breadcrumb__current">Thanh toán</li>
+      </ol>
+    </nav>
 
-          <a href="login-register.html" class="header_top-actions">
-            Log in / Sign up
-          </a>
-        </div>
+    <main id="main" class="section container">
+      <div class="section-head">
+        <h1 class="section-title">Thanh <span>toán</span></h1>
       </div>
 
-      <nav class="nav container">
-        <a href="index.html" class="nav_logo">
-          <img src="img/logo3.png" alt="" class="nav_logo-img" />
-        </a>
+      <form id="checkout-form" novalidate>
+        <div class="checkout-layout">
+          <div>
+            <section class="form-card">
+              <h2 class="form-card__title">
+                <span class="form-card__step">1</span> Thông tin giao hàng
+              </h2>
 
-        <div class="nav_menu" id="nav-menu">
-          <ul class="nav_list">
-            <li class="nav_item">
-              <a href="index.html" class="nav_link">Home</a>
-            </li>
+              <div class="form-grid form-grid--2">
+                <div class="field">
+                  <label class="field__label" for="fullName">Họ và tên người nhận *</label>
+                  <input class="input" id="fullName" name="fullName" type="text"
+                         autocomplete="name" placeholder="Nguyễn Văn A" required />
+                  <p class="field__error"></p>
+                </div>
 
-            <li class="nav_item">
-              <a href="shop.html" class="nav_link">Shop</a>
-            </li>
+                <div class="field">
+                  <label class="field__label" for="phone">Số điện thoại *</label>
+                  <input class="input" id="phone" name="phone" type="tel"
+                         autocomplete="tel" placeholder="0912345678" required />
+                  <p class="field__error"></p>
+                </div>
 
-            <li class="nav_item">
-              <a href="account.html" class="nav_link active-link">Checkout</a>
-            </li>
-          </ul>
+                <div class="field field--full">
+                  <label class="field__label" for="email">Email (không bắt buộc)</label>
+                  <input class="input" id="email" name="email" type="email"
+                         autocomplete="email" placeholder="ban@example.com" />
+                  <p class="field__error"></p>
+                </div>
 
-          <div class="header_search">
-            <input
-              type="text"
-              placeholder="Search for items...."
-              class="input_form"
-            />
+                <div class="field">
+                  <label class="field__label" for="city">Tỉnh / Thành phố *</label>
+                  <input class="input" id="city" name="city" type="text"
+                         autocomplete="address-level1" placeholder="TP. Hồ Chí Minh" required />
+                  <p class="field__error"></p>
+                </div>
 
-            <button class="search_btn">
-              <img src="img/search.png" alt="" />
-            </button>
-          </div>
-        </div>
+                <div class="field">
+                  <label class="field__label" for="district">Quận / Huyện *</label>
+                  <input class="input" id="district" name="district" type="text"
+                         autocomplete="address-level2" placeholder="Quận 5" required />
+                  <p class="field__error"></p>
+                </div>
 
-        <div class="header_user-actions">
-          <a href="cart.html" class="header_action-btn">
-            <i class="fa-solid fa-cart-shopping"></i>
-            <span class="count" id="cart-count">0</span>
-          </a>
-        </div>
-      </nav>
-    </header>
+                <div class="field field--full">
+                  <label class="field__label" for="address">Địa chỉ chi tiết *</label>
+                  <input class="input" id="address" name="address" type="text"
+                         autocomplete="street-address"
+                         placeholder="Số nhà, tên đường, phường/xã" required />
+                  <p class="field__error"></p>
+                </div>
 
-    <main class="main">
-      <section class="breadcrumb">
-        <ul class="breadcrumb_list flex container">
-          <li><a href="index.html" class="breadcrumb_link">Home</a></li>
-          <li><span class="breadcrumb_link">></span></li>
-          <li><span class="breadcrumb_link">Checkout</span></li>
-        </ul>
-      </section>
-
-      <section class="cart section_lg container">
-        <div class="table_container">
-          <table class="table">
-            <tr>
-              <th>Image</th>
-              <th>Name</th>
-              <th>Price</th>
-              <th>Quantity</th>
-              <th>Subtotal</th>
-              <th>Remove</th>
-            </tr>
-
-            <tbody id="cart-items"></tbody>
-            <tbody id="cart-total">
-              <!-- Tổng giá tiền sẽ hiển thị ở đây -->
-               <img src="img/qrcode.jpg" alt="" style="align-items: center; float:right;">
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      <section class="newsletter section home_newsletter">
-        <div class="newsletter_container container grid">
-          <h3 class="newsletter_title flex">
-            <img src="img/icon-email.svg" class="newsletter_icon" alt="" />
-            Sign up Newsletter
-          </h3>
-
-          <p class="newsletter_description">
-            ... and receive 50% coupon for first shopping.
-          </p>
-
-          <form action="" class="newsletter_form">
-            <input
-              type="text"
-              placeholder="Enter your email"
-              class="newsletter_input"
-            />
-            <button type="submit" class="newsletter_btn">Subscribe</button>
-          </form>
-        </div>
-      </section>
-
-      <footer class="footer container">
-        <div class="footer_container grid">
-          <div class="footer_content">
-            <a href="index.html" class="footer_logo">
-              <img src="img/logo3.png" class="footer_logo-img" />
-            </a>
-
-            <h4 class="footer_subtitle">Contact</h4>
-
-            <p class="footer_description">
-              <span>Address:</span> 227 Nguyen Van Cu, Phuong 4, District 5, HCM
-              city
-            </p>
-
-            <p class="footer_description">
-              <span>Phone:</span> 0943192824/(+84) 943192824
-            </p>
-
-            <p class="footer_description">
-              <span>Work hours:</span> 10:00 -18:00, Mon- Sat
-            </p>
-
-            <div class="footer_social">
-              <h4 class="footer_subtitle">Follow Us</h4>
-
-              <div class="footer_social-links">
-                <a href="">
-                  <img
-                    src="img/icon-facebook.svg"
-                    alt=""
-                    class="footer_social-icon"
-                  />
-                </a>
-
-                <a href="">
-                  <img
-                    src="img/icon-twitter.svg"
-                    alt=""
-                    class="footer_social-icon"
-                  />
-                </a>
-
-                <a href="">
-                  <img
-                    src="img/icon-instagram.svg"
-                    alt=""
-                    class="footer_social-icon"
-                  />
-                </a>
-
-                <a href="">
-                  <img
-                    src="img/icon-pinterest.svg"
-                    alt=""
-                    class="footer_social-icon"
-                  />
-                </a>
-
-                <a href="">
-                  <img
-                    src="img/icon-youtube.svg"
-                    alt=""
-                    class="footer_social-icon"
-                  />
-                </a>
+                <div class="field field--full">
+                  <label class="field__label" for="note">Ghi chú cho đơn hàng</label>
+                  <textarea class="textarea" id="note" name="note"
+                            placeholder="Ví dụ: giao trong giờ hành chính"></textarea>
+                </div>
               </div>
-            </div>
+            </section>
+
+            <section class="form-card">
+              <h2 class="form-card__title">
+                <span class="form-card__step">2</span> Phương thức thanh toán
+              </h2>
+
+              <label class="pay-option">
+                <input type="radio" name="payment" value="cod" checked />
+                <span>
+                  <span class="pay-option__name">Thanh toán khi nhận hàng (COD)</span>
+                  <span class="pay-option__desc">Trả tiền mặt cho nhân viên giao hàng.</span>
+                </span>
+              </label>
+
+              <label class="pay-option">
+                <input type="radio" name="payment" value="bank" />
+                <span>
+                  <span class="pay-option__name">Chuyển khoản ngân hàng</span>
+                  <span class="pay-option__desc">Quét mã QR, đơn được xử lý sau khi nhận tiền.</span>
+                </span>
+              </label>
+
+              <label class="pay-option">
+                <input type="radio" name="payment" value="momo" />
+                <span>
+                  <span class="pay-option__name">Ví điện tử MoMo</span>
+                  <span class="pay-option__desc">Nhận liên kết thanh toán qua số điện thoại.</span>
+                </span>
+              </label>
+
+              <div class="pay-detail" id="payment-detail" hidden></div>
+            </section>
           </div>
 
-          <div class="footer_content">
-            <h3 class="footer_title">Address</h3>
+          <aside class="summary">
+            <h2 class="summary__title">Đơn hàng của bạn</h2>
+            <div class="order-review" id="order-review"></div>
+            <div id="order-totals"></div>
 
-            <ul class="footer_links">
-              <li><a href="" class="footer_link">About Us</a></li>
-              <li><a href="" class="footer_link">Delivery Information</a></li>
-              <li><a href="" class="footer_link">Privacy Policy</a></li>
-              <li><a href="" class="footer_link">Terms & Conditions</a></li>
-              <li><a href="" class="footer_link">Contact Us</a></li>
-              <li><a href="" class="footer_link">Support Center</a></li>
-            </ul>
-          </div>
-
-          <div class="footer_content">
-            <h3 class="footer_title">My Account</h3>
-
-            <ul class="footer_links">
-              <li><a href="" class="footer_link">Sign In</a></li>
-              <li><a href="" class="footer_link">View Cart</a></li>
-              <li><a href="" class="footer_link">My Wishlist</a></li>
-              <li><a href="" class="footer_link">Track my order</a></li>
-              <li><a href="" class="footer_link">Help</a></li>
-              <li><a href="" class="footer_link">Order</a></li>
-            </ul>
-          </div>
-
-          <div class="footer_content">
-            <h3 class="footer_title">Secured Payment Gateways</h3>
-
-            <img src="img/payment-method.png" alt="" class="payment_img" />
-          </div>
+            <button class="btn btn--block btn--lg" type="submit" id="place-order"
+                    style="margin-top: var(--sp-5)">
+              Đặt hàng
+            </button>
+            <a class="btn btn--ghost btn--block" href="cart.html" style="margin-top: var(--sp-3)">
+              Quay lại giỏ hàng
+            </a>
+          </aside>
         </div>
-
-        <div class="footer_bottom">
-          <p class="copyright">
-            <i class="fa-regular fa-copyright"></i>2024 Duy Anh. All rights
-            reserved
-          </p>
-          <span class="designer">Designed by: Dao Duy Anh</span>
-          <span class="designer">Inspration by: Youtube</span>
-        </div>
-      </footer>
+      </form>
     </main>
 
-    <script src="javascript/checkout.js"></script>
+    <div id="site-footer"></div>
+    <script type="module" src="assets/js/app.js"></script>
   </body>
 </html>

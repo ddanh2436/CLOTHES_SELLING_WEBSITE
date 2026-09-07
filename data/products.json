@@ -1,0 +1,1058 @@
+{
+  "categories": [
+    {
+      "id": "quan-ao",
+      "name": "Quần áo",
+      "image": "img/product-1-1.png"
+    },
+    {
+      "id": "giay-dep",
+      "name": "Giày dép",
+      "image": "img/Nike (2).png"
+    },
+    {
+      "id": "tui-xach",
+      "name": "Túi xách",
+      "image": "img/product-2-2.png"
+    },
+    {
+      "id": "mu-khan",
+      "name": "Mũ & Khăn",
+      "image": "img/MLB.png"
+    },
+    {
+      "id": "phu-kien",
+      "name": "Gối & Phụ kiện",
+      "image": "img/category-6.jpg"
+    }
+  ],
+  "tags": [
+    {
+      "id": "featured",
+      "name": "Nổi bật"
+    },
+    {
+      "id": "new",
+      "name": "Hàng mới"
+    },
+    {
+      "id": "popular",
+      "name": "Phổ biến"
+    },
+    {
+      "id": "selling",
+      "name": "Bán chạy"
+    },
+    {
+      "id": "trendy",
+      "name": "Xu hướng"
+    },
+    {
+      "id": "hot",
+      "name": "Hot"
+    },
+    {
+      "id": "deals",
+      "name": "Giảm sâu"
+    }
+  ],
+  "products": [
+    {
+      "id": "prod-01",
+      "slug": "colorful-pattern-shirts",
+      "name": "Colorful Pattern Shirts",
+      "category": "quan-ao",
+      "brand": "Balenciaga",
+      "price": 280000,
+      "oldPrice": 400000,
+      "rating": 4.6,
+      "reviewCount": 128,
+      "stock": 24,
+      "sku": "BAL-0001",
+      "tags": [
+        "featured",
+        "new"
+      ],
+      "colors": [
+        {
+          "name": "Kem",
+          "hex": "#e6d7bf"
+        },
+        {
+          "name": "Trắng",
+          "hex": "#f4f4f2"
+        },
+        {
+          "name": "Đen",
+          "hex": "#22252a"
+        }
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "images": [
+        "img/product-1-1.png",
+        "img/product-1-2.png"
+      ],
+      "description": "1. Kiểu sản phẩm: Áo sơ mi cổ ngắn. <br> 2. Ưu điểm: Co giãn tốt, chống co rút tốt giữ form sau nhiều lần sử dụng, thấm hút và thoát mồ hôi tốt <br> 3. Chất liệu: Modal Fabric, thành phần 12% Modal 88% Polyester.",
+      "highlights": [
+        "Chất liệu thoáng mát, thấm hút mồ hôi tốt",
+        "Form dáng chuẩn, dễ phối nhiều phong cách",
+        "Giữ phom và màu sau nhiều lần giặt"
+      ]
+    },
+    {
+      "id": "prod-02",
+      "slug": "beach-shirts",
+      "name": "Beach Shirts",
+      "category": "quan-ao",
+      "brand": "Gucci",
+      "price": 280000,
+      "oldPrice": 400000,
+      "rating": 4.3,
+      "reviewCount": 86,
+      "stock": 18,
+      "sku": "GUC-0002",
+      "tags": [
+        "featured"
+      ],
+      "colors": [
+        {
+          "name": "Trắng",
+          "hex": "#f4f4f2"
+        },
+        {
+          "name": "Xanh navy",
+          "hex": "#22304a"
+        }
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "images": [
+        "img/product-2-1.jpg",
+        "img/product-2-2.jpg"
+      ],
+      "description": "1. Kiểu sản phẩm: Áo sơ mi cổ ngắn. <br> 2. Ưu điểm: Co giãn tốt, chống co rút tốt giữ form sau nhiều lần sử dụng, thấm hút và thoát mồ hôi tốt.",
+      "highlights": [
+        "Chất liệu thoáng mát, thấm hút mồ hôi tốt",
+        "Form dáng chuẩn, dễ phối nhiều phong cách",
+        "Giữ phom và màu sau nhiều lần giặt"
+      ]
+    },
+    {
+      "id": "prod-03",
+      "slug": "nike-air-force-1",
+      "name": "Nike Air Force 1",
+      "category": "giay-dep",
+      "brand": "Nike",
+      "price": 2999000,
+      "oldPrice": 3140000,
+      "rating": 4.9,
+      "reviewCount": 412,
+      "stock": 9,
+      "sku": "NIK-0003",
+      "tags": [
+        "featured",
+        "selling",
+        "trendy"
+      ],
+      "colors": [
+        {
+          "name": "Trắng",
+          "hex": "#f4f4f2"
+        },
+        {
+          "name": "Đen",
+          "hex": "#22252a"
+        }
+      ],
+      "sizes": [
+        "38",
+        "39",
+        "40",
+        "41",
+        "42",
+        "43"
+      ],
+      "images": [
+        "img/Nike (2).png",
+        "img/Nike (3).png"
+      ],
+      "description": "1. Kiểu sản phẩm: Giày casual hoặc giày thể thao. <br> 2. Ưu điểm: Microfiber có độ bền cao, khả năng chống thấm nước và chống mài mòn.",
+      "highlights": [
+        "Đế êm, chống trơn trượt",
+        "Thân giày thoáng khí, nhẹ chân",
+        "Dễ vệ sinh, bền màu"
+      ]
+    },
+    {
+      "id": "prod-04",
+      "slug": "classic-kaki",
+      "name": "Classic Kaki",
+      "category": "quan-ao",
+      "brand": "Yame",
+      "price": 387000,
+      "oldPrice": 500000,
+      "rating": 4.4,
+      "reviewCount": 156,
+      "stock": 30,
+      "sku": "YAM-0004",
+      "tags": [
+        "featured"
+      ],
+      "colors": [
+        {
+          "name": "Be",
+          "hex": "#cbb79a"
+        },
+        {
+          "name": "Đen",
+          "hex": "#22252a"
+        },
+        {
+          "name": "Xanh rêu",
+          "hex": "#4a5d3a"
+        }
+      ],
+      "sizes": [
+        "28",
+        "29",
+        "30",
+        "31",
+        "32"
+      ],
+      "images": [
+        "img/product-4-1.jpg",
+        "img/product-4-2.jpg"
+      ],
+      "description": "1. Kiểu sản phẩm: Quần dài lưng thun ống đứng. <br> 2. Ưu điểm: Vải dù thun có khả năng thấm hút mồ hôi tốt, tạo cảm giác khô thoáng.",
+      "highlights": [
+        "Chất liệu thoáng mát, thấm hút mồ hôi tốt",
+        "Form dáng chuẩn, dễ phối nhiều phong cách",
+        "Giữ phom và màu sau nhiều lần giặt"
+      ]
+    },
+    {
+      "id": "prod-05",
+      "slug": "pink-mlb-scarf",
+      "name": "Pink MLB Scarf",
+      "category": "mu-khan",
+      "brand": "MLB",
+      "price": 681850,
+      "oldPrice": 1049000,
+      "rating": 4.5,
+      "reviewCount": 74,
+      "stock": 15,
+      "sku": "MLB-0005",
+      "tags": [
+        "featured",
+        "popular"
+      ],
+      "colors": [
+        {
+          "name": "Hồng",
+          "hex": "#e8a0b4"
+        },
+        {
+          "name": "Trắng",
+          "hex": "#f4f4f2"
+        }
+      ],
+      "sizes": [],
+      "images": [
+        "img/MLB.png",
+        "img/MLB (2).png"
+      ],
+      "description": "1. Kiểu sản phẩm: Scarf <br> 2. Ưu điểm: Form dáng truyền thống vừa vặn, mang lại cảm giác dễ chịu khi sử dụng, che nắng hiệu quả.",
+      "highlights": [
+        "Chất liệu mềm, không gây bí",
+        "Form vừa vặn, dễ đội",
+        "Chống nắng hiệu quả"
+      ]
+    },
+    {
+      "id": "prod-06",
+      "slug": "classic-vest",
+      "name": "Classic Vest",
+      "category": "quan-ao",
+      "brand": "Hugo Boss",
+      "price": 899000,
+      "oldPrice": 1000000,
+      "rating": 4.7,
+      "reviewCount": 63,
+      "stock": 7,
+      "sku": "HUG-0006",
+      "tags": [
+        "featured",
+        "trendy"
+      ],
+      "colors": [
+        {
+          "name": "Đen",
+          "hex": "#22252a"
+        },
+        {
+          "name": "Xám",
+          "hex": "#8d9096"
+        }
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "images": [
+        "img/Vest.png",
+        "img/Vest (2).png"
+      ],
+      "description": "1. Kiểu sản phẩm: Áo vest giữ ấm hai lớp. <br> 2. Một chiếc áo ghi lê nhẹ nhàng, được BOSS cắt theo kích thước vừa vặn.",
+      "highlights": [
+        "Chất liệu thoáng mát, thấm hút mồ hôi tốt",
+        "Form dáng chuẩn, dễ phối nhiều phong cách",
+        "Giữ phom và màu sau nhiều lần giặt"
+      ]
+    },
+    {
+      "id": "prod-07",
+      "slug": "pink-skirt",
+      "name": "Pink Skirt",
+      "category": "quan-ao",
+      "brand": "Ivy Moda",
+      "price": 499000,
+      "oldPrice": 649000,
+      "rating": 4.2,
+      "reviewCount": 41,
+      "stock": 12,
+      "sku": "IVY-0007",
+      "tags": [
+        "featured"
+      ],
+      "colors": [
+        {
+          "name": "Hồng",
+          "hex": "#e8a0b4"
+        }
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "images": [
+        "img/Screenshot 2024-11-10 233225.png",
+        "img/Screenshot 2024-11-10 233255.png"
+      ],
+      "description": "Nằm trong BST mùa thu đông 2024, “SOLAR - SHINE TOGETHER” được trình làng với giới mộ điệu như một bản hòa ca tôn vinh tinh thần tự do, sự lạc quan và vẻ đẹp rực rỡ của phái đẹp.",
+      "highlights": [
+        "Chất liệu thoáng mát, thấm hút mồ hôi tốt",
+        "Form dáng chuẩn, dễ phối nhiều phong cách",
+        "Giữ phom và màu sau nhiều lần giặt"
+      ]
+    },
+    {
+      "id": "prod-08",
+      "slug": "henley-shirts",
+      "name": "Henley Shirts",
+      "category": "quan-ao",
+      "brand": "Adidas",
+      "price": 225000,
+      "oldPrice": 300000,
+      "rating": 4.5,
+      "reviewCount": 210,
+      "stock": 40,
+      "sku": "ADI-0008",
+      "tags": [
+        "featured",
+        "selling"
+      ],
+      "colors": [
+        {
+          "name": "Trắng",
+          "hex": "#f4f4f2"
+        },
+        {
+          "name": "Đen",
+          "hex": "#22252a"
+        },
+        {
+          "name": "Xanh navy",
+          "hex": "#22304a"
+        }
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "images": [
+        "img/product-8-1.jpg",
+        "img/product-8-2.jpg"
+      ],
+      "description": "1. Kiểu sản phẩm: Áo sơ mi cổ bẻ tay dài. <br> 2. Ưu điểm: Co giãn tốt, chống co rút tốt giữ form sau nhiều lần sử dụng, thấm hút và thoát mồ hôi tốt.",
+      "highlights": [
+        "Chất liệu thoáng mát, thấm hút mồ hôi tốt",
+        "Form dáng chuẩn, dễ phối nhiều phong cách",
+        "Giữ phom và màu sau nhiều lần giặt"
+      ]
+    },
+    {
+      "id": "prod-09",
+      "slug": "nice-pattern-shirts",
+      "name": "Nice Pattern Shirts",
+      "category": "quan-ao",
+      "brand": "Dirty Coins",
+      "price": 351000,
+      "oldPrice": 390000,
+      "rating": 4.4,
+      "reviewCount": 97,
+      "stock": 22,
+      "sku": "DIR-0009",
+      "tags": [
+        "popular"
+      ],
+      "colors": [
+        {
+          "name": "Đen",
+          "hex": "#22252a"
+        },
+        {
+          "name": "Trắng",
+          "hex": "#f4f4f2"
+        }
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "images": [
+        "img/Thuongbg (1).png",
+        "img/Thuongbg (2).png"
+      ],
+      "description": "Chi tiết sản phẩm: <br> • Chất liệu: Cotton. <br> • Relaxed Fit. <br> • Hình in mặt trước và mặt sau áo áp dụng công nghệ in kéo lụa.",
+      "highlights": [
+        "Chất liệu thoáng mát, thấm hút mồ hôi tốt",
+        "Form dáng chuẩn, dễ phối nhiều phong cách",
+        "Giữ phom và màu sau nhiều lần giặt"
+      ]
+    },
+    {
+      "id": "prod-10",
+      "slug": "sandal",
+      "name": "Sandal",
+      "category": "giay-dep",
+      "brand": "Adidas",
+      "price": 528000,
+      "oldPrice": 600000,
+      "rating": 4.3,
+      "reviewCount": 138,
+      "stock": 26,
+      "sku": "ADI-0010",
+      "tags": [
+        "popular"
+      ],
+      "colors": [
+        {
+          "name": "Đen",
+          "hex": "#22252a"
+        },
+        {
+          "name": "Xám",
+          "hex": "#8d9096"
+        }
+      ],
+      "sizes": [
+        "38",
+        "39",
+        "40",
+        "41",
+        "42",
+        "43"
+      ],
+      "images": [
+        "img/Sandal.png",
+        "img/Sandal (2).png"
+      ],
+      "description": "Khả năng che chắn bảo vệ kết hợp cảm giác thoáng mát dễ chịu của dép sandal. Với đôi dép sandal adidas phù hợp mọi địa hình này, bạn luôn sẵn sàng cho những chuyến hiking ngày nắng.",
+      "highlights": [
+        "Đế êm, chống trơn trượt",
+        "Thân giày thoáng khí, nhẹ chân",
+        "Dễ vệ sinh, bền màu"
+      ]
+    },
+    {
+      "id": "prod-11",
+      "slug": "louis-vuitton-bag",
+      "name": "Louis Vuitton Bag",
+      "category": "tui-xach",
+      "brand": "Louis Vuitton",
+      "price": 60000000,
+      "oldPrice": 72000000,
+      "rating": 4.8,
+      "reviewCount": 19,
+      "stock": 3,
+      "sku": "LOU-0011",
+      "tags": [
+        "popular",
+        "selling",
+        "trendy"
+      ],
+      "colors": [
+        {
+          "name": "Kem",
+          "hex": "#e6d7bf"
+        },
+        {
+          "name": "Nâu",
+          "hex": "#6f4e37"
+        }
+      ],
+      "sizes": [],
+      "images": [
+        "img/product-2-1.png",
+        "img/product-2-2.png"
+      ],
+      "description": "Giới tính: Nữ <br> Màu sắc: Trắng kem <br> Chất liệu: Da cao cấp <br> Kích thước: 18cm x 8.5 cm x 15cm",
+      "highlights": [
+        "Da/vải cao cấp, đường may tỉ mỉ",
+        "Nhiều ngăn tiện dụng",
+        "Dây đeo điều chỉnh được"
+      ]
+    },
+    {
+      "id": "prod-12",
+      "slug": "colorful-pattern-dress",
+      "name": "Colorful Pattern Dress",
+      "category": "quan-ao",
+      "brand": "Zara",
+      "price": 449000,
+      "oldPrice": 649000,
+      "rating": 4.1,
+      "reviewCount": 33,
+      "stock": 14,
+      "sku": "ZAR-0012",
+      "tags": [
+        "new"
+      ],
+      "colors": [
+        {
+          "name": "Hồng",
+          "hex": "#e8a0b4"
+        },
+        {
+          "name": "Đỏ",
+          "hex": "#b8323c"
+        }
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "images": [
+        "img/product-12-1.jpg",
+        "img/product-12-2.jpg"
+      ],
+      "description": "Đầm ngắn vải nhung, phối vải dệt tạo hoa văn hình các bông hoa, đính kim sa trang trí. Cổ tròn, tay sát nách.",
+      "highlights": [
+        "Chất liệu thoáng mát, thấm hút mồ hôi tốt",
+        "Form dáng chuẩn, dễ phối nhiều phong cách",
+        "Giữ phom và màu sau nhiều lần giặt"
+      ]
+    },
+    {
+      "id": "prod-13",
+      "slug": "diagram",
+      "name": "Diagram",
+      "category": "tui-xach",
+      "brand": "Zara",
+      "price": 449000,
+      "oldPrice": 649000,
+      "rating": 4.0,
+      "reviewCount": 27,
+      "stock": 16,
+      "sku": "ZAR-0013",
+      "tags": [
+        "new"
+      ],
+      "colors": [
+        {
+          "name": "Nâu",
+          "hex": "#6f4e37"
+        },
+        {
+          "name": "Đen",
+          "hex": "#22252a"
+        }
+      ],
+      "sizes": [],
+      "images": [
+        "img/product-13-1.jpg",
+        "img/product-13-2.jpg"
+      ],
+      "description": "Chất liệu bền đẹp, đường may chắc chắn. Ngăn chứa rộng rãi, đủ chỗ cho ví, điện thoại và vật dụng cá nhân.",
+      "highlights": [
+        "Da/vải cao cấp, đường may tỉ mỉ",
+        "Nhiều ngăn tiện dụng",
+        "Dây đeo điều chỉnh được"
+      ]
+    },
+    {
+      "id": "prod-14",
+      "slug": "flora-sandal",
+      "name": "Flora Sandal",
+      "category": "giay-dep",
+      "brand": "Zara",
+      "price": 449000,
+      "oldPrice": 649000,
+      "rating": 4.2,
+      "reviewCount": 52,
+      "stock": 20,
+      "sku": "ZAR-0014",
+      "tags": [
+        "new"
+      ],
+      "colors": [
+        {
+          "name": "Kem",
+          "hex": "#e6d7bf"
+        },
+        {
+          "name": "Nâu",
+          "hex": "#6f4e37"
+        }
+      ],
+      "sizes": [
+        "38",
+        "39",
+        "40",
+        "41",
+        "42",
+        "43"
+      ],
+      "images": [
+        "img/product-10-1.jpg",
+        "img/product-10-2.jpg"
+      ],
+      "description": "Đế cao su non êm chân, bám tốt trên nhiều bề mặt. Thân giày thoáng khí, phù hợp mang cả ngày dài.",
+      "highlights": [
+        "Đế êm, chống trơn trượt",
+        "Thân giày thoáng khí, nhẹ chân",
+        "Dễ vệ sinh, bền màu"
+      ]
+    },
+    {
+      "id": "prod-15",
+      "slug": "vinky-shirts",
+      "name": "Vinky Shirts",
+      "category": "quan-ao",
+      "brand": "Zara",
+      "price": 449000,
+      "oldPrice": 649000,
+      "rating": 4.3,
+      "reviewCount": 45,
+      "stock": 19,
+      "sku": "ZAR-0015",
+      "tags": [
+        "new"
+      ],
+      "colors": [
+        {
+          "name": "Trắng",
+          "hex": "#f4f4f2"
+        },
+        {
+          "name": "Xanh rêu",
+          "hex": "#4a5d3a"
+        }
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "images": [
+        "img/product-6-1.jpg",
+        "img/product-6-2.jpg"
+      ],
+      "description": "Thiết kế tối giản dễ phối đồ, form chuẩn người Việt. Chất vải mềm, thoáng khí, giữ phom tốt sau nhiều lần giặt.",
+      "highlights": [
+        "Chất liệu thoáng mát, thấm hút mồ hôi tốt",
+        "Form dáng chuẩn, dễ phối nhiều phong cách",
+        "Giữ phom và màu sau nhiều lần giặt"
+      ]
+    },
+    {
+      "id": "prod-16",
+      "slug": "shiba-pattern-shirts",
+      "name": "Shiba Pattern Shirts",
+      "category": "quan-ao",
+      "brand": "Yame",
+      "price": 449000,
+      "oldPrice": 649000,
+      "rating": 4.4,
+      "reviewCount": 61,
+      "stock": 25,
+      "sku": "YAM-0016",
+      "tags": [
+        "new"
+      ],
+      "colors": [
+        {
+          "name": "Kem",
+          "hex": "#e6d7bf"
+        },
+        {
+          "name": "Nâu",
+          "hex": "#6f4e37"
+        }
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "images": [
+        "img/product-9-1.jpg",
+        "img/product-9-2.jpg"
+      ],
+      "description": "Thiết kế tối giản dễ phối đồ, form chuẩn người Việt. Chất vải mềm, thoáng khí, giữ phom tốt sau nhiều lần giặt.",
+      "highlights": [
+        "Chất liệu thoáng mát, thấm hút mồ hôi tốt",
+        "Form dáng chuẩn, dễ phối nhiều phong cách",
+        "Giữ phom và màu sau nhiều lần giặt"
+      ]
+    },
+    {
+      "id": "prod-17",
+      "slug": "la-force-shoes",
+      "name": "La-force Shoes",
+      "category": "giay-dep",
+      "brand": "Yame",
+      "price": 449000,
+      "oldPrice": 649000,
+      "rating": 4.1,
+      "reviewCount": 38,
+      "stock": 17,
+      "sku": "YAM-0017",
+      "tags": [],
+      "colors": [
+        {
+          "name": "Trắng",
+          "hex": "#f4f4f2"
+        },
+        {
+          "name": "Xám",
+          "hex": "#8d9096"
+        }
+      ],
+      "sizes": [
+        "38",
+        "39",
+        "40",
+        "41",
+        "42",
+        "43"
+      ],
+      "images": [
+        "img/product-3-1.jpg",
+        "img/product-3-2.jpg"
+      ],
+      "description": "Đế cao su non êm chân, bám tốt trên nhiều bề mặt. Thân giày thoáng khí, phù hợp mang cả ngày dài.",
+      "highlights": [
+        "Đế êm, chống trơn trượt",
+        "Thân giày thoáng khí, nhẹ chân",
+        "Dễ vệ sinh, bền màu"
+      ]
+    },
+    {
+      "id": "prod-18",
+      "slug": "pattern-scarf",
+      "name": "Pattern Scarf",
+      "category": "mu-khan",
+      "brand": "Yame",
+      "price": 249000,
+      "oldPrice": 349000,
+      "rating": 4.0,
+      "reviewCount": 22,
+      "stock": 28,
+      "sku": "YAM-0018",
+      "tags": [
+        "deals"
+      ],
+      "colors": [
+        {
+          "name": "Đỏ",
+          "hex": "#b8323c"
+        },
+        {
+          "name": "Vàng",
+          "hex": "#e0b23c"
+        }
+      ],
+      "sizes": [],
+      "images": [
+        "img/product-5-1.jpg",
+        "img/product-5-2.jpg"
+      ],
+      "description": "Form dáng vừa vặn, chất liệu mềm mại và thoáng. Che nắng và giữ ấm hiệu quả tuỳ mùa.",
+      "highlights": [
+        "Chất liệu mềm, không gây bí",
+        "Form vừa vặn, dễ đội",
+        "Chống nắng hiệu quả"
+      ]
+    },
+    {
+      "id": "prod-19",
+      "slug": "harlow-shirts",
+      "name": "Harlow Shirts",
+      "category": "quan-ao",
+      "brand": "DVRK",
+      "price": 449000,
+      "oldPrice": 649000,
+      "rating": 4.2,
+      "reviewCount": 49,
+      "stock": 21,
+      "sku": "DVR-0019",
+      "tags": [],
+      "colors": [
+        {
+          "name": "Đen",
+          "hex": "#22252a"
+        },
+        {
+          "name": "Be",
+          "hex": "#cbb79a"
+        }
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "images": [
+        "img/product-7-1.jpg",
+        "img/product-7-2.jpg"
+      ],
+      "description": "Thiết kế tối giản dễ phối đồ, form chuẩn người Việt. Chất vải mềm, thoáng khí, giữ phom tốt sau nhiều lần giặt.",
+      "highlights": [
+        "Chất liệu thoáng mát, thấm hút mồ hôi tốt",
+        "Form dáng chuẩn, dễ phối nhiều phong cách",
+        "Giữ phom và màu sau nhiều lần giặt"
+      ]
+    },
+    {
+      "id": "prod-20",
+      "slug": "floral-bag",
+      "name": "Floral Bag",
+      "category": "tui-xach",
+      "brand": "Stusu",
+      "price": 449000,
+      "oldPrice": 699000,
+      "rating": 4.3,
+      "reviewCount": 31,
+      "stock": 13,
+      "sku": "STU-0020",
+      "tags": [
+        "hot"
+      ],
+      "colors": [
+        {
+          "name": "Vàng",
+          "hex": "#e0b23c"
+        },
+        {
+          "name": "Kem",
+          "hex": "#e6d7bf"
+        }
+      ],
+      "sizes": [],
+      "images": [
+        "img/showcase-img-1.jpg"
+      ],
+      "description": "Chất liệu bền đẹp, đường may chắc chắn. Ngăn chứa rộng rãi, đủ chỗ cho ví, điện thoại và vật dụng cá nhân.",
+      "highlights": [
+        "Da/vải cao cấp, đường may tỉ mỉ",
+        "Nhiều ngăn tiện dụng",
+        "Dây đeo điều chỉnh được"
+      ]
+    },
+    {
+      "id": "prod-21",
+      "slug": "juici-pilow",
+      "name": "Juici Pilow",
+      "category": "phu-kien",
+      "brand": "Stusu",
+      "price": 559000,
+      "oldPrice": 899000,
+      "rating": 4.6,
+      "reviewCount": 58,
+      "stock": 35,
+      "sku": "STU-0021",
+      "tags": [
+        "hot"
+      ],
+      "colors": [
+        {
+          "name": "Kem",
+          "hex": "#e6d7bf"
+        },
+        {
+          "name": "Hồng",
+          "hex": "#e8a0b4"
+        }
+      ],
+      "sizes": [],
+      "images": [
+        "img/showcase-img-2.jpg"
+      ],
+      "description": "Chất liệu mềm mịn, dễ vệ sinh. Điểm nhấn nhẹ nhàng cho không gian sống của bạn.",
+      "highlights": [
+        "Vải mềm mịn, an toàn cho da",
+        "Dễ tháo giặt",
+        "Màu sắc trang nhã"
+      ]
+    },
+    {
+      "id": "prod-22",
+      "slug": "yellow-bag",
+      "name": "Yellow Bag",
+      "category": "tui-xach",
+      "brand": "Hi Hi ha ha",
+      "price": 349000,
+      "oldPrice": 499000,
+      "rating": 4.1,
+      "reviewCount": 24,
+      "stock": 11,
+      "sku": "HIH-0022",
+      "tags": [
+        "hot"
+      ],
+      "colors": [
+        {
+          "name": "Vàng",
+          "hex": "#e0b23c"
+        }
+      ],
+      "sizes": [],
+      "images": [
+        "img/showcase-img-3.jpg"
+      ],
+      "description": "Chất liệu bền đẹp, đường may chắc chắn. Ngăn chứa rộng rãi, đủ chỗ cho ví, điện thoại và vật dụng cá nhân.",
+      "highlights": [
+        "Da/vải cao cấp, đường may tỉ mỉ",
+        "Nhiều ngăn tiện dụng",
+        "Dây đeo điều chỉnh được"
+      ]
+    },
+    {
+      "id": "prod-23",
+      "slug": "summer-shirts",
+      "name": "Summer Shirts",
+      "category": "quan-ao",
+      "brand": "Hi Hi ha ha",
+      "price": 599000,
+      "oldPrice": 699000,
+      "rating": 4.4,
+      "reviewCount": 67,
+      "stock": 23,
+      "sku": "HIH-0023",
+      "tags": [
+        "deals"
+      ],
+      "colors": [
+        {
+          "name": "Trắng",
+          "hex": "#f4f4f2"
+        },
+        {
+          "name": "Xanh navy",
+          "hex": "#22304a"
+        }
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "images": [
+        "img/showcase-img-5.jpg"
+      ],
+      "description": "Thiết kế tối giản dễ phối đồ, form chuẩn người Việt. Chất vải mềm, thoáng khí, giữ phom tốt sau nhiều lần giặt.",
+      "highlights": [
+        "Chất liệu thoáng mát, thấm hút mồ hôi tốt",
+        "Form dáng chuẩn, dễ phối nhiều phong cách",
+        "Giữ phom và màu sau nhiều lần giặt"
+      ]
+    },
+    {
+      "id": "prod-24",
+      "slug": "daisy-floral-t-shirt",
+      "name": "Daisy Floral T-Shirt",
+      "category": "quan-ao",
+      "brand": "SWE",
+      "price": 549000,
+      "oldPrice": 699000,
+      "rating": 4.5,
+      "reviewCount": 88,
+      "stock": 29,
+      "sku": "SWE-0024",
+      "tags": [
+        "deals"
+      ],
+      "colors": [
+        {
+          "name": "Trắng",
+          "hex": "#f4f4f2"
+        },
+        {
+          "name": "Vàng",
+          "hex": "#e0b23c"
+        }
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "images": [
+        "img/showcase-img-6.jpg"
+      ],
+      "description": "Thiết kế tối giản dễ phối đồ, form chuẩn người Việt. Chất vải mềm, thoáng khí, giữ phom tốt sau nhiều lần giặt.",
+      "highlights": [
+        "Chất liệu thoáng mát, thấm hút mồ hôi tốt",
+        "Form dáng chuẩn, dễ phối nhiều phong cách",
+        "Giữ phom và màu sau nhiều lần giặt"
+      ]
+    }
+  ]
+}

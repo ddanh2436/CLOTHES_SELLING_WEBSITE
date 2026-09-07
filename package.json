@@ -1,0 +1,14 @@
+{
+  "name": "shopvn",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Website ban quan ao - vanilla ES modules, khong can build step",
+  "type": "module",
+  "scripts": {
+    "start": "npx --yes serve@14 -l 5173 .",
+    "test": "node tests/run.mjs"
+  },
+  "devDependencies": {
+    "jsdom": "^24.0.0"
+  }
+}

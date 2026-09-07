@@ -1,39 +1,94 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="vi">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Login Page</title>
-    <link rel="stylesheet" href="login.css" />
-    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet" />
-  </head>
-  <body>
-    <div class="wrapper">
-      <form id="loginForm">
-        <h1>Login</h1>
-        <div class="input-box">
-          <input type="text" id="email" placeholder="Email" required />
-          <i class="bx bxs-user-circle"></i>
-        </div>
-        <div class="input-box">
-          <input type="text" id="user" placeholder="Username" required />
-          <i class="bx bxs-user-circle"></i>
-        </div>
-        <div class="input-box">
-          <input type="password" id="password" placeholder="Password" required />
-          <i class="bx bxs-lock-alt"></i>
-        </div>
-        <div class="remember-forgot">
-          <label><input type="checkbox" id="checkRemember" /> Remember me</label>
-          <a href="#">Forgot password?</a>
-        </div>
-        <button type="submit" class="btn" id="btn">Login</button>
-        <div class="register-link">
-          <p>Don't have an account? <a href="register.html">Register</a></p>
-        </div>
-      </form>
-    </div>
+    <title>Đăng nhập — ShopVN</title>
+    <meta name="description" content="Đăng nhập vào tài khoản ShopVN của bạn." />
+    <link rel="icon" href="img/logo.svg" type="image/svg+xml" />
 
-    <script type="module" src="javascript/login.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+      integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+
+    <link rel="stylesheet" href="assets/css/base.css" />
+    <link rel="stylesheet" href="assets/css/components.css" />
+    <link rel="stylesheet" href="assets/css/layout.css" />
+    <link rel="stylesheet" href="assets/css/pages.css" />
+
+    <!-- Apply the saved theme before first paint to avoid a flash of the wrong one. -->
+    <script>
+      try {
+        var saved = JSON.parse(localStorage.getItem('shopvn:theme'));
+        var theme =
+          saved === 'dark' || saved === 'light'
+            ? saved
+            : matchMedia('(prefers-color-scheme: dark)').matches
+              ? 'dark'
+              : 'light';
+        document.documentElement.dataset.theme = theme;
+      } catch (e) {}
+    </script>
+  </head>
+
+  <body data-page="login">
+    <a class="skip-link" href="#main">Bỏ qua tới nội dung chính</a>
+    <div id="site-header"></div>
+
+    <main id="main" class="auth">
+      <div class="auth__card">
+        <a href="index.html"><img class="auth__logo" src="img/logo3.png" alt="ShopVN" /></a>
+        <h1 class="auth__title">Đăng nhập</h1>
+        <p class="auth__subtitle">Chào mừng bạn quay lại ShopVN</p>
+
+        <p class="auth__alert" id="auth-alert" role="alert" hidden></p>
+
+        <form class="auth__form" id="login-form" novalidate>
+          <div class="field">
+            <label class="field__label" for="email">Email</label>
+            <input class="input" id="email" type="email" autocomplete="email"
+                   placeholder="ban@example.com" required />
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="password">Mật khẩu</label>
+            <div class="input-group">
+              <input class="input" id="password" type="password" autocomplete="current-password"
+                     placeholder="Nhập mật khẩu" required />
+              <button class="input-group__btn" type="button" id="toggle-password"
+                      aria-label="Hiện mật khẩu">
+                <i class="fa-regular fa-eye" aria-hidden="true"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="auth__row">
+            <label class="checkbox">
+              <input type="checkbox" id="remember" /> <span>Ghi nhớ đăng nhập</span>
+            </label>
+            <a href="#" id="forgot-password">Quên mật khẩu?</a>
+          </div>
+
+          <button class="btn btn--block btn--lg" type="submit" id="login-submit">Đăng nhập</button>
+        </form>
+
+        <p class="auth__foot">
+          Chưa có tài khoản? <a href="register.html">Đăng ký ngay</a>
+        </p>
+      </div>
+    </main>
+
+    <div id="site-footer"></div>
+    <script type="module" src="assets/js/app.js"></script>
   </body>
 </html>
