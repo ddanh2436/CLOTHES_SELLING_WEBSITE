@@ -5,21 +5,25 @@
 :root {
   color-scheme: light;
 
-  /* --- Brand palette --- */
-  --brand-50:  #eafaf4;
-  --brand-100: #cdf0e2;
-  --brand-200: #9ce0c8;
-  --brand-300: #63caa8;
-  --brand-400: #33ae8b;
-  --brand-500: #0f8f6f;
-  --brand-600: #0a7259;
-  --brand-700: #095c49;
-  --brand-800: #0a4a3c;
-  --brand-900: #093c32;
+  /* --- Brand palette ----------------------------------------------------
+     Built around the original project teal, hsl(176, 88%, 27%), which is
+     kept exactly as --brand-600 and used for every primary action.        */
+  --brand-50:  hsl(176, 55%, 96%);
+  --brand-100: hsl(176, 52%, 90%);
+  --brand-200: hsl(176, 48%, 79%);
+  --brand-300: hsl(176, 50%, 64%);
+  --brand-400: hsl(176, 62%, 44%);
+  --brand-500: hsl(176, 80%, 32%);
+  --brand-600: hsl(176, 88%, 27%); /* original --first-color */
+  --brand-700: hsl(176, 90%, 22%);
+  --brand-800: hsl(176, 92%, 17%);
+  --brand-900: hsl(176, 94%, 13%);
 
-  --accent-400: #f2a950;
-  --accent-500: #e08c26;
-  --accent-600: #b96f18;
+  /* Original --second-color (pale peach) plus a usable warm ramp. */
+  --accent-100: hsl(34, 94%, 87%);
+  --accent-400: hsl(34, 92%, 64%);
+  --accent-500: hsl(34, 88%, 52%);
+  --accent-600: hsl(34, 84%, 42%);
 
   --danger-500: #d94b4b;
   --danger-600: #b83636;
@@ -27,22 +31,22 @@
   --info-500: #3f7fd0;
 
   /* --- Semantic surfaces --- */
-  --bg:            #ffffff;
-  --bg-subtle:     #f7f7f5;
-  --bg-sunken:     #f0efec;
-  --surface:       #ffffff;
-  --surface-hover: #fafaf8;
-  --overlay:       rgba(18, 22, 20, 0.55);
+  --bg:            hsl(0, 0%, 100%);   /* original --body-color */
+  --bg-subtle:     hsl(150, 30%, 97.5%);
+  --bg-sunken:     hsl(140, 22%, 94.5%);
+  --surface:       hsl(0, 0%, 100%);
+  --surface-hover: hsl(150, 30%, 98%);
+  --overlay:       hsla(176, 30%, 8%, 0.5);
 
-  /* --- Text --- */
-  --text:        #1b1f1d;
-  --text-muted:  #5c6663;
-  --text-subtle: #8b9491;
+  /* --- Text (original title / text / text-light colours) --- */
+  --text:        hsl(0, 0%, 13%);
+  --text-muted:  hsl(154, 13%, 32%);
+  --text-subtle: hsl(155, 8%, 44%);
   --text-invert: #ffffff;
 
-  /* --- Lines --- */
-  --border:        #e4e4e0;
-  --border-strong: #cfd0cb;
+  /* --- Lines (original --border-color-alt / --border-color) --- */
+  --border:        hsl(113, 15%, 90%);
+  --border-strong: hsl(129, 25%, 80%);
 
   /* --- Elevation --- */
   --shadow-xs: 0 1px 2px rgba(16, 24, 20, 0.06);
@@ -106,24 +110,25 @@
 [data-theme="dark"] {
   color-scheme: dark;
 
-  --bg:            #121614;
-  --bg-subtle:     #171c1a;
-  --bg-sunken:     #0e1211;
-  --surface:       #1b211f;
-  --surface-hover: #212927;
+  --bg:            hsl(176, 14%, 8%);
+  --bg-subtle:     hsl(176, 14%, 11%);
+  --bg-sunken:     hsl(176, 16%, 6%);
+  --surface:       hsl(176, 13%, 13%);
+  --surface-hover: hsl(176, 13%, 17%);
   --overlay:       rgba(0, 0, 0, 0.66);
 
-  --text:        #eef2f0;
-  --text-muted:  #a4b0ac;
-  --text-subtle: #77837f;
-  --text-invert: #121614;
+  --text:        hsl(160, 12%, 94%);
+  --text-muted:  hsl(160, 8%, 70%);
+  --text-subtle: hsl(160, 6%, 55%);
+  --text-invert: hsl(176, 14%, 8%);
 
-  --border:        #2b3331;
-  --border-strong: #3d4744;
+  --border:        hsl(176, 10%, 20%);
+  --border-strong: hsl(176, 10%, 29%);
 
-  --brand-500: #2fbb92;
-  --brand-600: #1f9d78;
-  --brand-700: #178364;
+  /* The teal is lightened for dark surfaces so it keeps AA contrast. */
+  --brand-500: hsl(176, 60%, 48%);
+  --brand-600: hsl(176, 62%, 42%);
+  --brand-700: hsl(176, 66%, 34%);
 
   --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.4);
   --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.45);

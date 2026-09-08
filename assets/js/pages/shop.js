@@ -18,6 +18,7 @@ const PER_PAGE = 12;
 const defaultState = {
   categories: [],
   brands: [],
+  colors: [],
   minPrice: null,
   maxPrice: null,
   minRating: 0,
@@ -38,6 +39,7 @@ function readStateFromUrl() {
   return {
     categories: list('category'),
     brands: list('brand'),
+    colors: list('color'),
     minPrice: parseNumberInput(params.get('min')),
     maxPrice: parseNumberInput(params.get('max')),
     minRating: Number(params.get('rating')) || 0,
@@ -53,6 +55,7 @@ function writeStateToUrl(replace = false) {
   const params = new URLSearchParams();
   if (state.categories.length) params.set('category', state.categories.join(','));
   if (state.brands.length) params.set('brand', state.brands.join(','));
+  if (state.colors.length) params.set('color', state.colors.join(','));
   if (state.minPrice != null) params.set('min', String(state.minPrice));
   if (state.maxPrice != null) params.set('max', String(state.maxPrice));
   if (state.minRating) params.set('rating', String(state.minRating));
@@ -75,13 +78,22 @@ function facetCounts(key) {
   const criteria = { ...state, page: 1 };
   if (key === 'category') criteria.categories = [];
   if (key === 'brand') criteria.brands = [];
+  if (key === 'color') criteria.colors = [];
 
   const pool = queryProducts(catalog.products, criteria);
   const counts = new Map();
+
   pool.forEach((product) => {
+    if (key === 'color') {
+      (product.colors ?? []).forEach((color) => {
+        counts.set(color.name, (counts.get(color.name) ?? 0) + 1);
+      });
+      return;
+    }
     const value = key === 'category' ? product.category : product.brand;
     counts.set(value, (counts.get(value) ?? 0) + 1);
   });
+
   return counts;
 }
 
@@ -91,6 +103,7 @@ function renderFilters() {
 
   const categoryCounts = facetCounts('category');
   const brandCounts = facetCounts('brand');
+  const colorCounts = facetCounts('color');
 
   host.innerHTML = `
     <div class="filter-group">
@@ -123,6 +136,27 @@ function renderFilters() {
             <span class="filter-list__count">${brandCounts.get(brand) ?? 0}</span>
           </label>`
           )
+          .join('')}
+      </div>
+    </div>
+
+    <div class="filter-group">
+      <h3 class="filter-group__title">Màu sắc</h3>
+      <div class="color-facet">
+        ${catalog.colors
+          .map((color) => {
+            const count = colorCounts.get(color.name) ?? 0;
+            const active = state.colors.includes(color.name);
+            return `
+            <button class="color-facet__item${active ? ' is-active' : ''}" type="button"
+                    data-color="${escapeHtml(color.name)}" aria-pressed="${active}"
+                    title="${escapeHtml(color.name)} (${count} sản phẩm)"
+                    ${count ? '' : 'disabled'}>
+              <span class="color-facet__dot" style="background:${escapeHtml(color.hex)}"></span>
+              <span class="color-facet__name">${escapeHtml(color.name)}</span>
+              <span class="filter-list__count">${count}</span>
+            </button>`;
+          })
           .join('')}
       </div>
     </div>
@@ -194,6 +228,9 @@ function renderActiveFilters() {
     chips.push({ label: categoryName(id), type: 'category', value: id })
   );
   state.brands.forEach((brand) => chips.push({ label: brand, type: 'brand', value: brand }));
+  state.colors.forEach((color) =>
+    chips.push({ label: `Màu ${color}`, type: 'color', value: color })
+  );
 
   if (state.query) chips.push({ label: `Từ khoá: “${state.query}”`, type: 'query' });
   if (state.minPrice != null || state.maxPrice != null) {
@@ -328,6 +365,13 @@ function bindFilterPanel() {
   });
 
   panel.addEventListener('click', (event) => {
+    const colorBtn = event.target.closest('[data-color]');
+    if (colorBtn) {
+      state.colors = toggleInArray(state.colors, colorBtn.dataset.color);
+      update();
+      return;
+    }
+
     if (event.target.closest('#apply-price')) {
       state.minPrice = parseNumberInput($('#price-min')?.value);
       state.maxPrice = parseNumberInput($('#price-max')?.value);
@@ -372,6 +416,7 @@ function bindToolbar() {
 
     if (type === 'category') state.categories = state.categories.filter((id) => id !== value);
     else if (type === 'brand') state.brands = state.brands.filter((brand) => brand !== value);
+    else if (type === 'color') state.colors = state.colors.filter((color) => color !== value);
     else if (type === 'query') state.query = '';
     else if (type === 'price') { state.minPrice = null; state.maxPrice = null; }
     else if (type === 'rating') state.minRating = 0;

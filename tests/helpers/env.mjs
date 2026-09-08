@@ -112,6 +112,9 @@ export function report(label) {
   }
 }
 
+/** Let pending promises settle (used for UI that renders after an await). */
+export const tick = (ms = 60) => new Promise((resolve) => setTimeout(resolve, ms));
+
 export const click = (element) =>
   element.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
 

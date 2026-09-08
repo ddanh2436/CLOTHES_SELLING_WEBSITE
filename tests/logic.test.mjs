@@ -50,7 +50,9 @@ console.log('format.js ok');
 const catalogApi = await load('assets/js/data/catalog.js');
 const catalog = await catalogApi.loadCatalog();
 
-assert.equal(catalog.products.length, 24);
+const raw = JSON.parse(readFileSync(`${ROOT}data/products.json`, 'utf8'));
+assert.equal(catalog.products.length, raw.products.length);
+assert.ok(catalog.products.length >= 24, 'catalogue should not shrink');
 assert.ok(catalog.brands.length > 5);
 assert.ok(catalog.byId.get('prod-01'));
 assert.equal(catalog.byId.get('prod-01').categoryName, 'Quần áo');
@@ -167,5 +169,66 @@ assert.equal(wish.getCount(), 1);
 assert.equal(wish.toggle('prod-01'), false);
 assert.equal(wish.getCount(), 0);
 console.log('wishlist.js ok');
+
+/* --------------------------------------------------------------- compare */
+const compare = await load('assets/js/features/compare.js');
+compare.clear();
+assert.equal(compare.getCount(), 0);
+assert.equal(compare.toggle('prod-01').added, true);
+assert.equal(compare.has('prod-01'), true);
+assert.equal(compare.toggle('prod-01').added, false, 'toggling twice removes');
+assert.equal(compare.getCount(), 0);
+
+['prod-01', 'prod-02', 'prod-03', 'prod-04'].forEach((id) => compare.toggle(id));
+assert.equal(compare.getCount(), compare.MAX_COMPARE);
+
+const overflow = compare.toggle('prod-05');
+assert.equal(overflow.ok, false, 'cannot exceed the compare limit');
+assert.equal(overflow.reason, 'full');
+
+compare.remove('prod-01');
+assert.equal(compare.getCount(), 3);
+assert.equal(compare.toggle('prod-05').added, true, 'a freed slot can be reused');
+compare.clear();
+assert.equal(compare.getCount(), 0);
+console.log('compare.js ok');
+
+/* --------------------------------------------------------------- reviews */
+const reviewsApi = await load('assets/js/features/reviews.js');
+const target = catalog.byId.get('prod-01');
+
+assert.deepEqual(reviewsApi.getReviews(target.id), []);
+
+// Validation.
+assert.equal(reviewsApi.addReview(target.id, { rating: 0, name: 'A', comment: 'abcdef' }).ok, false);
+assert.equal(reviewsApi.addReview(target.id, { rating: 6, name: 'A', comment: 'abcdef' }).ok, false);
+assert.equal(reviewsApi.addReview(target.id, { rating: 5, name: '  ', comment: 'abcdef' }).ok, false);
+assert.equal(reviewsApi.addReview(target.id, { rating: 5, name: 'A', comment: 'x' }).ok, false);
+
+const baseline = reviewsApi.getRatingSummary(target);
+assert.equal(baseline.total, target.reviewCount);
+assert.equal(baseline.local, 0);
+
+assert.equal(
+  reviewsApi.addReview(target.id, { rating: 5, name: 'Lan', comment: 'Ao dep, vai mat.' }).ok,
+  true
+);
+
+const after = reviewsApi.getRatingSummary(target);
+assert.equal(after.total, baseline.total + 1);
+assert.equal(after.local, 1);
+assert.ok(after.average >= baseline.average, 'a 5-star review cannot lower the average');
+assert.equal(after.distribution[4], 1, '5-star bucket counted');
+
+// One review must not swing an average built on many existing ratings.
+assert.ok(Math.abs(after.average - baseline.average) < 0.5);
+
+// Reviews are stored per product.
+assert.equal(reviewsApi.getReviews('prod-02').length, 0);
+
+const [written] = reviewsApi.getReviews(target.id);
+reviewsApi.removeReview(target.id, written.id);
+assert.equal(reviewsApi.getReviews(target.id).length, 0);
+console.log('reviews.js ok');
 
 console.log('\nAll logic tests passed.');

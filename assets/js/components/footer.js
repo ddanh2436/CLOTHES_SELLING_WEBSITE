@@ -25,7 +25,8 @@ const LINK_COLUMNS = [
       { label: 'Đăng ký', href: 'register.html' },
       { label: 'Giỏ hàng', href: 'cart.html' },
       { label: 'Sản phẩm yêu thích', href: 'wishlist.html' },
-      { label: 'Thanh toán', href: 'checkout.html' },
+      { label: 'Đơn hàng của tôi', href: 'orders.html' },
+      { label: 'So sánh sản phẩm', href: 'compare.html' },
     ],
   },
 ];

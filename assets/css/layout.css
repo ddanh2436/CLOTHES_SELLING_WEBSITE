@@ -5,8 +5,9 @@
 /* --- Announcement bar --------------------------------------------------- */
 
 .topbar {
-  background: var(--brand-800);
-  color: #dff3ea;
+  background: var(--bg-subtle);
+  border-bottom: 1px solid var(--border);
+  color: var(--text-muted);
   font-size: var(--fs-xs);
 }
 
@@ -30,12 +31,20 @@
 }
 
 .topbar__news strong {
-  color: var(--accent-400);
+  color: var(--brand-600);
+}
+
+.topbar a {
+  color: var(--brand-600);
+  font-weight: 600;
 }
 
 .topbar a:hover {
-  color: #fff;
   text-decoration: underline;
+}
+
+.topbar i {
+  color: var(--brand-500);
 }
 
 @media (min-width: 900px) {
@@ -438,8 +447,13 @@
 /* --- Newsletter --------------------------------------------------------- */
 
 .newsletter {
-  background: var(--brand-800);
-  color: #e6f4ee;
+  background: var(--brand-50);
+  border-block: 1px solid var(--border);
+  color: var(--text-muted);
+}
+
+[data-theme="dark"] .newsletter {
+  background: var(--bg-subtle);
 }
 
 .newsletter__inner {
@@ -457,12 +471,12 @@
 }
 
 .newsletter__title {
-  color: #fff;
+  color: var(--text);
   font-size: var(--fs-xl);
 }
 
 .newsletter__text {
-  color: #b9d8cc;
+  color: var(--text-muted);
   font-size: var(--fs-md);
   margin-top: var(--sp-1);
 }
@@ -477,18 +491,18 @@
   flex: 1;
   min-width: 220px;
   padding: var(--sp-3) var(--sp-5);
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  border: 1px solid var(--border-strong);
   border-radius: var(--radius-pill);
-  background: rgba(255, 255, 255, 0.08);
-  color: #fff;
+  background: var(--surface);
+  color: var(--text);
 }
 
-.newsletter__input::placeholder { color: #9dbcb0; }
+.newsletter__input::placeholder { color: var(--text-subtle); }
 
 .newsletter__input:focus {
   outline: none;
-  border-color: var(--brand-300);
-  background: rgba(255, 255, 255, 0.14);
+  border-color: var(--brand-500);
+  box-shadow: 0 0 0 3px var(--brand-100);
 }
 
 /* --- Footer ------------------------------------------------------------- */
@@ -623,7 +637,7 @@
 }
 
 [data-theme="dark"] .trust__icon {
-  background: rgba(47, 187, 146, 0.12);
+  background: hsla(176, 60%, 48%, 0.14);
 }
 
 .trust__title {

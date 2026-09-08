@@ -292,6 +292,8 @@ function bindAccount() {
     <a class="account__item" href="login.html"><i class="fa-solid fa-right-to-bracket" aria-hidden="true"></i> Đăng nhập</a>
     <a class="account__item" href="register.html"><i class="fa-solid fa-user-plus" aria-hidden="true"></i> Đăng ký</a>
     <a class="account__item" href="wishlist.html"><i class="fa-regular fa-heart" aria-hidden="true"></i> Sản phẩm yêu thích</a>
+    <a class="account__item" href="orders.html"><i class="fa-solid fa-receipt" aria-hidden="true"></i> Đơn hàng của tôi</a>
+    <a class="account__item" href="compare.html"><i class="fa-solid fa-code-compare" aria-hidden="true"></i> So sánh sản phẩm</a>
   `;
 
   menu.innerHTML = guestMenu;
@@ -324,6 +326,8 @@ function bindAccount() {
         <p class="account__email">${escapeHtml(profile.email ?? '')}</p>
       </div>
       <a class="account__item" href="wishlist.html"><i class="fa-regular fa-heart" aria-hidden="true"></i> Sản phẩm yêu thích</a>
+      <a class="account__item" href="orders.html"><i class="fa-solid fa-receipt" aria-hidden="true"></i> Đơn hàng của tôi</a>
+      <a class="account__item" href="compare.html"><i class="fa-solid fa-code-compare" aria-hidden="true"></i> So sánh sản phẩm</a>
       <a class="account__item" href="cart.html"><i class="fa-solid fa-bag-shopping" aria-hidden="true"></i> Giỏ hàng</a>
       <button class="account__item" type="button" id="sign-out">
         <i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i> Đăng xuất

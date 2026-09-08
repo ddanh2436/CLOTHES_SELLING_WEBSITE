@@ -6,7 +6,7 @@
  */
 
 import { $, escapeHtml, render } from '../core/dom.js';
-import { formatPrice } from '../core/format.js';
+import { formatPrice, formatNumber } from '../core/format.js';
 import { loadCatalog, queryProducts } from '../data/catalog.js';
 import {
   productCardHtml,
@@ -194,6 +194,21 @@ function renderDealHighlight(catalog) {
   `;
 }
 
+/** Keep the hero figures true as the catalogue grows. */
+function renderHeroStats(catalog) {
+  const products = $('#stat-products');
+  if (!products) return;
+
+  const inStock = catalog.products.filter((product) => product.inStock);
+  const average =
+    catalog.products.reduce((sum, product) => sum + product.rating, 0) /
+    (catalog.products.length || 1);
+
+  products.textContent = `${formatNumber(inStock.length)}+`;
+  $('#stat-brands').textContent = formatNumber(catalog.brands.length);
+  $('#stat-rating').textContent = `${average.toFixed(1)}★`;
+}
+
 export async function init() {
   // Show skeletons while the catalogue request is in flight.
   const firstPanel = $('#product-panels');
@@ -202,6 +217,7 @@ export async function init() {
   const catalog = await loadCatalog();
   const lookup = (id) => catalog.byId.get(id);
 
+  renderHeroStats(catalog);
   renderCategories(catalog);
   renderTabs(catalog);
   renderNewArrivals(catalog);

@@ -35,17 +35,20 @@ python -m http.server 5173
 ├── cart.html               # Giỏ hàng
 ├── checkout.html           # Thanh toán
 ├── order-success.html      # Xác nhận đơn hàng
+├── orders.html             # Đơn hàng của tôi (tra cứu, mua lại)
 ├── wishlist.html           # Sản phẩm yêu thích
+├── compare.html            # So sánh sản phẩm
 ├── login.html / register.html
 ├── about.html              # Giới thiệu + các chính sách
+├── 404.html                # Trang không tìm thấy
 │
 ├── data/
 │   └── products.json       # Nguồn dữ liệu DUY NHẤT của sản phẩm
 │
 ├── assets/
 │   ├── css/
-│   │   ├── base.css        # Design token, reset, typography, utility
-│   │   ├── components.css  # Nút, thẻ sản phẩm, form, toast, modal, drawer…
+│   │   ├── base.css        # Design token (màu, khoảng cách, font), reset
+│   │   ├── components.css  # Nút, thẻ sản phẩm, form, toast, modal, lightbox…
 │   │   ├── layout.css      # Header, nav, search, footer, breadcrumb, rail
 │   │   └── pages.css       # Bố cục riêng của từng trang
 │   │
@@ -62,15 +65,18 @@ python -m http.server 5173
 │       ├── features/           # Nghiệp vụ
 │       │   ├── cart.js         #   Giỏ hàng, phí ship, mã giảm giá
 │       │   ├── wishlist.js     #   Danh sách yêu thích
+│       │   ├── compare.js      #   So sánh (tối đa 4 sản phẩm)
+│       │   ├── reviews.js      #   Đánh giá & nhận xét
 │       │   ├── theme.js        #   Giao diện sáng / tối
 │       │   ├── firebase.js     #   Khởi tạo Firebase (nạp trễ)
 │       │   └── auth.js         #   Đăng nhập / đăng ký / đăng xuất
 │       ├── components/         # Thành phần giao diện tái sử dụng
-│       │   ├── header.js  footer.js  cart-drawer.js
-│       │   ├── product-card.js  quick-view.js  rail.js
+│       │   ├── header.js  footer.js  cart-drawer.js  compare-bar.js
+│       │   ├── product-card.js  quick-view.js  lightbox.js  rail.js
 │       └── pages/              # Mỗi trang một module, nạp theo yêu cầu
 │           ├── home.js  shop.js  product.js  cart.js
-│           ├── checkout.js  order-success.js  wishlist.js
+│           ├── checkout.js  order-success.js  orders.js
+│           ├── wishlist.js  compare.js  about.js
 │           └── login.js  register.js
 │
 ├── tests/                  # Test (chỉ dùng khi phát triển)
@@ -92,15 +98,54 @@ không phải tải mã của bộ lọc cửa hàng.
 
 ---
 
+## Màu sắc & giao diện
+
+Toàn bộ màu nằm trong các biến CSS ở đầu [assets/css/base.css](assets/css/base.css).
+Muốn đổi tông màu cả site, chỉ cần sửa thang `--brand-*` ở một chỗ.
+
+Màu chủ đạo giữ đúng màu teal gốc của dự án:
+
+```css
+--brand-600: hsl(176, 88%, 27%);   /* chính là --first-color cũ, #088179 */
+```
+
+Các màu chữ và viền cũng lấy từ bản cũ (`--title-color`, `--text-color`,
+`--border-color-alt`). Thang `--brand-50 … --brand-900` được dựng quanh màu teal đó
+để có đủ sắc độ cho nền, viền và trạng thái hover.
+
+**Giao diện mặc định là sáng.** Site không tự chuyển sang tối theo cài đặt hệ điều hành;
+chỉ khi người dùng bấm nút mặt trăng trên header thì mới chuyển, và lựa chọn đó được ghi nhớ.
+Nếu muốn site tự đổi theo hệ điều hành, sửa `DEFAULT_THEME` trong
+[assets/js/features/theme.js](assets/js/features/theme.js) và đoạn script nhỏ trong `<head>`
+của các file HTML.
+
+Bảng màu đã được kiểm tra tương phản theo WCAG: chữ thường đạt AA trở lên
+(chữ chính 16:1, chữ phụ 7.2:1, chữ trắng trên nút teal 4.7:1).
+
+---
+
 ## Tính năng
 
 **Mua sắm**
-- Lọc theo danh mục, thương hiệu, khoảng giá, đánh giá, còn hàng, đang giảm giá
+- Lọc theo danh mục, thương hiệu, **màu sắc**, khoảng giá, đánh giá, còn hàng, đang giảm giá
 - Sắp xếp theo giá, tên, đánh giá, mức giảm — có phân trang
 - Toàn bộ bộ lọc lưu trong URL, có thể chia sẻ link và dùng nút Back
 - Tìm kiếm tức thì trên header, **gõ không dấu vẫn ra kết quả** (`ao so mi` → `Áo sơ mi`)
 - Xem nhanh (quick view) ngay trên danh sách
+- **Phóng to ảnh** sản phẩm toàn màn hình, chuyển ảnh bằng phím mũi tên
 - Sản phẩm liên quan và "đã xem gần đây"
+
+**So sánh**
+- Chọn tối đa 4 sản phẩm từ bất kỳ danh sách nào
+- Thanh so sánh nổi ở cuối trang, theo bạn qua mọi trang
+- Bảng so sánh giá, đánh giá, tồn kho, màu, size, thông số — **tự tô đậm ô tốt nhất**
+  của mỗi dòng (giá rẻ nhất, đánh giá cao nhất, giảm nhiều nhất)
+
+**Đánh giá**
+- Chấm sao và viết nhận xét ngay trên trang sản phẩm
+- Biểu đồ phân bố số sao, điểm trung bình cập nhật ngay
+- Nhận xét mới được gộp với điểm nền của sản phẩm nên một đánh giá không làm
+  lệch hẳn trung bình của sản phẩm đã có hàng trăm lượt chấm
 
 **Giỏ hàng & đặt hàng**
 - Giỏ hàng trượt ngang mở từ mọi trang, đồng bộ tức thì giữa các tab
@@ -111,9 +156,15 @@ không phải tải mã của bộ lọc cửa hàng.
 - Form giao hàng có kiểm tra hợp lệ (số điện thoại VN, email), 3 hình thức thanh toán
 - Sinh mã đơn hàng và trang xác nhận
 
+**Sau khi đặt hàng**
+- Trang **Đơn hàng của tôi**: xem lại toàn bộ đơn đã đặt, trạng thái, chi tiết giao hàng
+- Tra cứu theo mã đơn, tên người nhận hoặc tên sản phẩm
+- **Mua lại**: nạp lại toàn bộ sản phẩm của đơn cũ vào giỏ, bỏ qua món đã hết hàng
+
 **Khác**
 - Danh sách yêu thích
 - Giao diện sáng / tối, ghi nhớ lựa chọn
+- Trang 404 có ô tìm kiếm
 - Responsive, có menu di động
 - Bàn phím dùng được: skip link, bẫy focus trong modal, nhãn ARIA
 
@@ -121,11 +172,12 @@ không phải tải mã của bộ lọc cửa hàng.
 
 ## Dữ liệu sản phẩm
 
-Tất cả nằm trong `data/products.json`. Thêm sản phẩm mới = thêm một object:
+Tất cả nằm trong `data/products.json` — hiện có **50 sản phẩm** thuộc 5 danh mục và
+23 thương hiệu. Thêm sản phẩm mới = thêm một object:
 
 ```json
 {
-  "id": "prod-25",
+  "id": "prod-51",
   "slug": "ao-thun-basic",
   "name": "Áo thun basic",
   "category": "quan-ao",
@@ -135,7 +187,7 @@ Tất cả nằm trong `data/products.json`. Thêm sản phẩm mới = thêm m�
   "rating": 4.5,
   "reviewCount": 12,
   "stock": 30,
-  "sku": "SVN-0025",
+  "sku": "SVN-0051",
   "tags": ["new", "featured"],
   "colors": [{ "name": "Trắng", "hex": "#f4f4f2" }],
   "sizes": ["S", "M", "L"],
@@ -145,11 +197,17 @@ Tất cả nằm trong `data/products.json`. Thêm sản phẩm mới = thêm m�
 }
 ```
 
-Sản phẩm sẽ tự xuất hiện ở trang chủ, cửa hàng, tìm kiếm và có trang chi tiết
-tại `product.html?id=prod-25` — **không cần sửa file HTML nào**.
+Sản phẩm sẽ tự xuất hiện ở trang chủ, cửa hàng, tìm kiếm, bộ lọc màu và có trang
+chi tiết tại `product.html?id=prod-51` — **không cần sửa file HTML nào**.
 
 Danh mục hợp lệ: `quan-ao`, `giay-dep`, `tui-xach`, `mu-khan`, `phu-kien`.
 Thẻ hợp lệ: `featured`, `new`, `popular`, `selling`, `trendy`, `hot`, `deals`.
+
+Đặt `"stock": 0` để sản phẩm hiển thị là **Hết hàng** (nút thêm vào giỏ bị khoá,
+và sản phẩm bị loại khi lọc "Chỉ hiện hàng còn").
+
+Các con số trên trang chủ và trang giới thiệu (số sản phẩm, số thương hiệu, điểm
+đánh giá trung bình) được tính từ chính file này, không cần sửa tay.
 
 ---
 
@@ -192,6 +250,14 @@ quyền cho mình. Việc cấp quyền admin phải làm từ Firebase Console.
 
 ---
 
+## Dữ liệu lưu trên trình duyệt
+
+Giỏ hàng, yêu thích, so sánh, đánh giá, lịch sử đơn hàng và lựa chọn giao diện đều
+lưu trong `localStorage` với tiền tố `shopvn:`. Nghĩa là chúng **theo từng trình duyệt**,
+không đồng bộ giữa các máy — đúng với phạm vi một dự án tĩnh không có backend.
+
+---
+
 ## Test
 
 ```bash
@@ -199,13 +265,14 @@ npm install     # chỉ cài jsdom, dùng cho test
 npm test
 ```
 
-Ba bộ test, 114 phép kiểm tra:
+Bốn bộ test, 174 phép kiểm tra:
 
 | Bộ | Nội dung |
 |---|---|
-| `tests/logic.test.mjs` | Định dạng giá, lọc/sắp xếp danh mục, giá và mã giảm giá, giới hạn tồn kho |
-| `tests/pages.test.mjs` | Render và tương tác trên cả 10 trang (jsdom) |
-| `tests/cart.test.mjs`  | Trang giỏ hàng với dữ liệu có sẵn — chạy riêng tiến trình |
+| `tests/logic.test.mjs`  | Định dạng giá, lọc/sắp xếp, giá và mã giảm giá, tồn kho, so sánh, đánh giá |
+| `tests/pages.test.mjs`  | Render và tương tác trên cả 13 trang (jsdom) |
+| `tests/cart.test.mjs`   | Trang giỏ hàng với dữ liệu có sẵn — chạy riêng tiến trình |
+| `tests/orders.test.mjs` | Trang đơn hàng với dữ liệu có sẵn — chạy riêng tiến trình |
 
 Test **không cần thiết để chạy website**; site vẫn là HTML/CSS/JS tĩnh.
 
@@ -242,6 +309,7 @@ Test **không cần thiết để chạy website**; site vẫn là HTML/CSS/JS t
 - Truy cập `localStorage` không bọc try/catch → hỏng trang ở chế độ ẩn danh
 - Thanh đo độ mạnh mật khẩu không hiện vạch nào khi mật khẩu yếu, nhìn giống ô trống
 - Modal xem nhanh gắn thêm listener mỗi lần mở → mở lần hai thêm hàng hai lần
+- Nút cam dùng chữ trắng, tương phản chỉ 2.36:1 → đổi sang chữ đậm (6.8:1)
 
 **Bảo mật**
 
@@ -251,8 +319,10 @@ Test **không cần thiết để chạy website**; site vẫn là HTML/CSS/JS t
 
 **Bổ sung**
 
-- Trang giỏ hàng trượt, danh sách yêu thích, trang xác nhận đơn hàng
+- Giỏ hàng trượt, danh sách yêu thích, trang xác nhận đơn hàng
 - Form thanh toán thật (trước đây chỉ hiện lại giỏ hàng và một ảnh QR)
+- Trang đơn hàng của tôi, so sánh sản phẩm, đánh giá & nhận xét, lọc theo màu,
+  phóng to ảnh, trang 404
 - Giao diện tối, tìm kiếm gợi ý, mã giảm giá, phân trang, sản phẩm liên quan
 - Bộ test tự động
 

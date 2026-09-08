@@ -42,11 +42,21 @@ async function fetchCatalog() {
     a.localeCompare(b, 'vi')
   );
 
+  // Distinct colours, keyed by name so the same shade is offered once.
+  const colorMap = new Map();
+  products.forEach((product) => {
+    (product.colors ?? []).forEach((color) => {
+      if (!colorMap.has(color.name)) colorMap.set(color.name, color);
+    });
+  });
+  const colors = [...colorMap.values()].sort((a, b) => a.name.localeCompare(b.name, 'vi'));
+
   return {
     products,
     categories,
     tags,
     brands,
+    colors,
     byId: new Map(products.map((p) => [p.id, p])),
     priceBounds: {
       min: Math.min(...products.map((p) => p.price)),
@@ -107,6 +117,7 @@ export const SORTS = {
  * @param {object} criteria
  * @param {string[]} [criteria.categories]
  * @param {string[]} [criteria.brands]
+ * @param {string[]} [criteria.colors]
  * @param {number}   [criteria.minPrice]
  * @param {number}   [criteria.maxPrice]
  * @param {number}   [criteria.minRating]
@@ -119,6 +130,7 @@ export function queryProducts(products, criteria = {}) {
   const {
     categories = [],
     brands = [],
+    colors = [],
     minPrice = null,
     maxPrice = null,
     minRating = 0,
@@ -133,6 +145,12 @@ export function queryProducts(products, criteria = {}) {
   let result = products.filter((product) => {
     if (categories.length && !categories.includes(product.category)) return false;
     if (brands.length && !brands.includes(product.brand)) return false;
+    if (
+      colors.length &&
+      !(product.colors ?? []).some((color) => colors.includes(color.name))
+    ) {
+      return false;
+    }
     if (minPrice != null && product.price < minPrice) return false;
     if (maxPrice != null && product.price > maxPrice) return false;
     if (minRating && product.rating < minRating) return false;

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Không tìm thấy trang — ShopVN</title>
+    <meta name="description" content="Trang bạn tìm không tồn tại." />
+    <link rel="icon" href="img/logo.svg" type="image/svg+xml" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+      integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+
+    <link rel="stylesheet" href="assets/css/base.css" />
+    <link rel="stylesheet" href="assets/css/components.css" />
+    <link rel="stylesheet" href="assets/css/layout.css" />
+    <link rel="stylesheet" href="assets/css/pages.css" />
+
+    <!-- Apply the saved theme before first paint to avoid a flash of the wrong one. -->
+    <script>
+      try {
+        var saved = JSON.parse(localStorage.getItem('shopvn:theme'));
+        // Light by default; dark only when the visitor picked it themselves.
+        document.documentElement.dataset.theme = saved === 'dark' ? 'dark' : 'light';
+      } catch (e) {
+        document.documentElement.dataset.theme = 'light';
+      }
+    </script>
+  </head>
+
+  <body data-page="not-found">
+    <a class="skip-link" href="#main">Bỏ qua tới nội dung chính</a>
+    <div id="site-header"></div>
+
+    <main id="main" class="section-lg container">
+      <div class="notfound">
+        <p class="notfound__code">404</p>
+        <h1 class="notfound__title">Không tìm thấy trang này</h1>
+        <p class="notfound__text">
+          Đường dẫn bạn truy cập có thể đã bị đổi hoặc không còn tồn tại. Thử tìm sản phẩm
+          bạn cần, hoặc quay về trang chủ.
+        </p>
+
+        <form class="notfound__search" role="search" action="shop.html" method="get">
+          <label class="sr-only" for="notfound-q">Tìm sản phẩm</label>
+          <input class="input" id="notfound-q" name="q" type="search"
+                 placeholder="Tìm áo, giày, túi xách…" />
+          <button class="btn" type="submit">
+            <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> Tìm kiếm
+          </button>
+        </form>
+
+        <div class="notfound__links">
+          <a class="btn btn--ghost" href="index.html">Về trang chủ</a>
+          <a class="btn btn--ghost" href="shop.html">Xem cửa hàng</a>
+          <a class="btn btn--ghost" href="orders.html">Tra cứu đơn hàng</a>
+        </div>
+      </div>
+    </main>
+
+    <div id="site-footer"></div>
+    <script type="module" src="assets/js/app.js"></script>
+  </body>
+</html>

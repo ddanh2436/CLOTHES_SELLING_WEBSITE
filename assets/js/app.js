@@ -11,6 +11,7 @@ import { initTheme } from './features/theme.js';
 import { renderHeader } from './components/header.js';
 import { renderFooter } from './components/footer.js';
 import { initCartDrawer } from './components/cart-drawer.js';
+import { initCompareBar } from './components/compare-bar.js';
 import { toast } from './core/toast.js';
 
 /** Page module registry — keys match `body[data-page]`. */
@@ -22,9 +23,11 @@ const PAGES = {
   checkout: () => import('./pages/checkout.js'),
   'order-success': () => import('./pages/order-success.js'),
   wishlist: () => import('./pages/wishlist.js'),
+  compare: () => import('./pages/compare.js'),
+  orders: () => import('./pages/orders.js'),
   login: () => import('./pages/login.js'),
   register: () => import('./pages/register.js'),
-  about: () => null,
+  about: () => import('./pages/about.js'),
 };
 
 // Theme is applied before first paint to avoid a light flash in dark mode.
@@ -50,6 +53,7 @@ onReady(async () => {
   renderHeader($('#site-header'));
   renderFooter($('#site-footer'));
   initCartDrawer();
+  initCompareBar();
   bindNewsletter();
 
   const page = document.body.dataset.page;

@@ -7,10 +7,13 @@
  */
 
 import { $, escapeHtml, render } from '../core/dom.js';
-import { formatPrice } from '../core/format.js';
+import { formatPrice, formatDate } from '../core/format.js';
 import { loadCatalog, getRelated } from '../data/catalog.js';
 import { productCardHtml, bindCardActions, ratingHtml } from '../components/product-card.js';
 import { initAllRails } from '../components/rail.js';
+import { openLightbox } from '../components/lightbox.js';
+import * as compare from '../features/compare.js';
+import * as reviews from '../features/reviews.js';
 import * as cart from '../features/cart.js';
 import * as wishlist from '../features/wishlist.js';
 import { openCartDrawer } from '../components/cart-drawer.js';
@@ -48,10 +51,14 @@ function renderGallery() {
   const images = product.images ?? [];
   return `
     <div>
-      <div class="gallery__main">
+      <button class="gallery__main" type="button" id="zoom-trigger"
+              aria-label="Phóng to ảnh ${escapeHtml(product.name)}">
         <img class="gallery__img" id="main-image" src="${escapeHtml(images[0] ?? '')}"
              alt="${escapeHtml(product.name)}" width="800" height="1000">
-      </div>
+        <span class="gallery__zoom" aria-hidden="true">
+          <i class="fa-solid fa-magnifying-glass-plus"></i>
+        </span>
+      </button>
       ${images.length > 1
         ? `<div class="gallery__thumbs">
             ${images
@@ -73,6 +80,8 @@ function renderInfo() {
   const colors = product.colors ?? [];
   const sizes = product.sizes ?? [];
   const saved = wishlist.has(product.id);
+  const comparing = compare.has(product.id);
+  const summary = reviews.getRatingSummary(product);
 
   return `
     <div>
@@ -80,7 +89,10 @@ function renderInfo() {
       <h1 class="product__title">${escapeHtml(product.name)}</h1>
 
       <div class="product__meta-row">
-        ${ratingHtml(product.rating, product.reviewCount)}
+        ${ratingHtml(summary.average, summary.total)}
+        <a class="product__review-link" href="#panel-reviews" data-jump-reviews>
+          ${summary.total} đánh giá
+        </a>
         <span class="badge ${product.inStock ? 'badge--stock' : 'badge--out'}">
           ${product.inStock ? `Còn ${product.stock} sản phẩm` : 'Hết hàng'}
         </span>
@@ -159,6 +171,11 @@ function renderInfo() {
                 aria-pressed="${saved}" aria-label="Lưu vào yêu thích">
           <i class="fa-${saved ? 'solid' : 'regular'} fa-heart" aria-hidden="true"></i>
         </button>
+
+        <button class="icon-btn${comparing ? ' is-comparing' : ''}" type="button" id="compare-toggle"
+                aria-pressed="${comparing}" aria-label="Thêm vào so sánh">
+          <i class="fa-solid fa-code-compare" aria-hidden="true"></i>
+        </button>
       </div>
 
       <button class="btn btn--accent btn--block" type="button" id="buy-now"${
@@ -186,6 +203,8 @@ function renderTabs() {
               aria-controls="panel-spec" aria-selected="false">Thông số</button>
       <button class="detail-tabs__btn" type="button" role="tab" id="tab-ship"
               aria-controls="panel-ship" aria-selected="false">Vận chuyển &amp; đổi trả</button>
+      <button class="detail-tabs__btn" type="button" role="tab" id="tab-reviews"
+              aria-controls="panel-reviews" aria-selected="false">Đánh giá</button>
     </div>
 
     <div class="prose" role="tabpanel" id="panel-desc" aria-labelledby="tab-desc">
@@ -219,6 +238,10 @@ function renderTabs() {
          là ${formatPrice(30000)}.</p>
       <p>Đổi trả miễn phí trong 30 ngày với sản phẩm còn nguyên tem mác và chưa qua sử dụng.</p>
     </div>
+
+    <div role="tabpanel" id="panel-reviews" aria-labelledby="tab-reviews" hidden>
+      <div class="reviews" id="reviews-root"></div>
+    </div>
   `;
 
   host.querySelector('.detail-tabs__nav').addEventListener('click', (event) => {
@@ -231,6 +254,106 @@ function renderTabs() {
       panel.hidden = panel.id !== button.getAttribute('aria-controls');
     });
   });
+}
+
+/* ---------------------------------------------------------------- reviews */
+
+function starPickerHtml() {
+  return [5, 4, 3, 2, 1]
+    .map(
+      (value) => `
+      <input class="sr-only" type="radio" name="review-rating" id="star-${value}" value="${value}">
+      <label class="star-picker__star" for="star-${value}" title="${value} sao">
+        <i class="fa-solid fa-star" aria-hidden="true"></i>
+        <span class="sr-only">${value} sao</span>
+      </label>`
+    )
+    .join('');
+}
+
+function renderReviews() {
+  const host = $('#reviews-root');
+  if (!host) return;
+
+  const summary = reviews.getRatingSummary(product);
+  const list = reviews.getReviews(product.id);
+  const maxBar = Math.max(1, ...summary.distribution);
+
+  host.innerHTML = `
+    <div class="reviews__summary">
+      <div class="reviews__score">
+        <p class="reviews__average">${summary.average.toFixed(1)}</p>
+        ${ratingHtml(summary.average, null)}
+        <p class="reviews__total">${summary.total} đánh giá</p>
+      </div>
+
+      <div class="reviews__bars">
+        ${[5, 4, 3, 2, 1]
+          .map((star) => {
+            const count = summary.distribution[star - 1];
+            return `
+            <div class="reviews__bar-row">
+              <span>${star} sao</span>
+              <span class="reviews__bar"><span style="width:${(count / maxBar) * 100}%"></span></span>
+              <span class="reviews__bar-count">${count}</span>
+            </div>`;
+          })
+          .join('')}
+        <p class="field__hint">Biểu đồ tính trên ${summary.local} nhận xét được viết tại trình duyệt này.</p>
+      </div>
+    </div>
+
+    <form class="reviews__form" id="review-form" novalidate>
+      <h3 class="reviews__form-title">Viết nhận xét của bạn</h3>
+
+      <div class="field">
+        <span class="field__label">Chấm điểm</span>
+        <div class="star-picker" role="radiogroup" aria-label="Số sao">${starPickerHtml()}</div>
+      </div>
+
+      <div class="form-grid form-grid--2">
+        <div class="field">
+          <label class="field__label" for="review-name">Tên của bạn</label>
+          <input class="input" id="review-name" type="text" placeholder="Nguyễn Văn A" required>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="field__label" for="review-comment">Nhận xét</label>
+        <textarea class="textarea" id="review-comment"
+                  placeholder="Chất lượng, form dáng, giao hàng…" required></textarea>
+      </div>
+
+      <p class="field__error" id="review-error"></p>
+      <button class="btn" type="submit">Gửi nhận xét</button>
+    </form>
+
+    <div class="reviews__list">
+      ${list.length
+        ? list
+            .map(
+              (review) => `
+        <article class="review">
+          <header class="review__head">
+            <div>
+              <p class="review__name">${escapeHtml(review.name)}</p>
+              <p class="review__date">${formatDate(review.createdAt)}</p>
+            </div>
+            <div class="review__right">
+              ${ratingHtml(review.rating, null)}
+              <button class="review__delete" type="button" data-delete-review="${escapeHtml(review.id)}"
+                      aria-label="Xoá nhận xét của ${escapeHtml(review.name)}">
+                <i class="fa-solid fa-trash-can" aria-hidden="true"></i>
+              </button>
+            </div>
+          </header>
+          <p class="review__text">${escapeHtml(review.comment)}</p>
+        </article>`
+            )
+            .join('')
+        : `<p class="reviews__empty">Chưa có nhận xét nào. Hãy là người đầu tiên đánh giá sản phẩm này.</p>`}
+    </div>
+  `;
 }
 
 /* ------------------------------------------------------- recently viewed */
@@ -333,6 +456,35 @@ function bindInteractions() {
       return;
     }
 
+    if (event.target.closest('#zoom-trigger')) {
+      const images = product.images ?? [];
+      const currentSrc = $('#main-image')?.getAttribute('src');
+      const index = Math.max(0, images.indexOf(currentSrc));
+      openLightbox(images, index, product.name);
+      return;
+    }
+
+    const compareBtn = event.target.closest('#compare-toggle');
+    if (compareBtn) {
+      const result = compare.toggle(product.id);
+      if (!result.ok) {
+        toast.error('Chỉ so sánh được tối đa 4 sản phẩm', 'Hãy bỏ bớt một sản phẩm.');
+        return;
+      }
+      compareBtn.classList.toggle('is-comparing', result.added);
+      compareBtn.setAttribute('aria-pressed', String(result.added));
+      toast.info(result.added ? 'Đã thêm vào so sánh' : 'Đã bỏ khỏi so sánh', product.name);
+      return;
+    }
+
+    const jump = event.target.closest('[data-jump-reviews]');
+    if (jump) {
+      event.preventDefault();
+      $('#tab-reviews')?.click();
+      $('#detail-tabs')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      return;
+    }
+
     const wishBtn = event.target.closest('#wishlist-toggle');
     if (wishBtn) {
       const saved = wishlist.toggle(product.id);
@@ -342,6 +494,47 @@ function bindInteractions() {
       toast.info(saved ? 'Đã lưu vào yêu thích' : 'Đã bỏ khỏi yêu thích', product.name);
     }
   });
+
+  const tabsHost = $('#detail-tabs');
+  if (tabsHost) {
+    tabsHost.addEventListener('submit', (event) => {
+      if (!event.target.matches('#review-form')) return;
+      event.preventDefault();
+
+      const rating = tabsHost.querySelector('input[name="review-rating"]:checked')?.value;
+      const result = reviews.addReview(product.id, {
+        rating,
+        name: $('#review-name', tabsHost)?.value,
+        comment: $('#review-comment', tabsHost)?.value,
+      });
+
+      const errorNode = $('#review-error', tabsHost);
+      if (!result.ok) {
+        if (errorNode) errorNode.textContent = result.message;
+        return;
+      }
+
+      renderReviews();
+      // The header rating reflects the new average, so redraw it too.
+      const ratingHost = $('.product__meta-row');
+      if (ratingHost) {
+        const summary = reviews.getRatingSummary(product);
+        ratingHost.querySelector('.rating')?.remove();
+        ratingHost.insertAdjacentHTML('afterbegin', ratingHtml(summary.average, summary.total));
+        const link = ratingHost.querySelector('.product__review-link');
+        if (link) link.textContent = `${summary.total} đánh giá`;
+      }
+      toast.success('Cảm ơn bạn!', 'Nhận xét của bạn đã được lưu.');
+    });
+
+    tabsHost.addEventListener('click', (event) => {
+      const del = event.target.closest('[data-delete-review]');
+      if (!del) return;
+      reviews.removeReview(product.id, del.dataset.deleteReview);
+      renderReviews();
+      toast.info('Đã xoá nhận xét');
+    });
+  }
 
   qtyInput?.addEventListener('change', () => {
     const value = Math.max(1, Math.min(product.stock, Number(qtyInput.value) || 1));
@@ -372,6 +565,7 @@ export async function init() {
   renderBreadcrumb();
   render($('#product-root'), `<div class="product">${renderGallery()}${renderInfo()}</div>`);
   renderTabs();
+  renderReviews();
   bindInteractions();
 
   const related = await getRelated(product, 4);

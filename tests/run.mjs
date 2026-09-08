@@ -10,7 +10,7 @@ import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const here = fileURLToPath(new URL('.', import.meta.url));
-const suites = ['logic.test.mjs', 'pages.test.mjs', 'cart.test.mjs'];
+const suites = ['logic.test.mjs', 'pages.test.mjs', 'cart.test.mjs', 'orders.test.mjs'];
 
 let failed = 0;
 

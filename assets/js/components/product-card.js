@@ -11,6 +11,7 @@ import { escapeHtml, delegate } from '../core/dom.js';
 import { formatPrice } from '../core/format.js';
 import * as cart from '../features/cart.js';
 import * as wishlist from '../features/wishlist.js';
+import * as compare from '../features/compare.js';
 import { toast } from '../core/toast.js';
 import { openQuickView } from './quick-view.js';
 
@@ -88,6 +89,11 @@ export function productCardHtml(product, { compact = false } = {}) {
                 aria-label="Xem nhanh ${alt}">
           <i class="fa-regular fa-eye" aria-hidden="true"></i>
         </button>
+        <button class="icon-btn${compare.has(product.id) ? ' is-comparing' : ''}" type="button"
+                data-action="compare" data-id="${escapeHtml(product.id)}"
+                aria-pressed="${compare.has(product.id)}" aria-label="So sánh ${alt}">
+          <i class="fa-solid fa-code-compare" aria-hidden="true"></i>
+        </button>
       </div>`}
 
       <div class="product-card__body">
@@ -149,6 +155,28 @@ export function bindCardActions(container, lookup) {
 
     toast.info(
       saved ? 'Đã lưu vào yêu thích' : 'Đã bỏ khỏi yêu thích',
+      product.name
+    );
+  });
+
+  delegate(container, 'click', '[data-action="compare"]', (event, button) => {
+    event.preventDefault();
+    const product = lookup(button.dataset.id);
+    if (!product) return;
+
+    const result = compare.toggle(product.id);
+    if (!result.ok) {
+      toast.error(
+        'Chỉ so sánh được tối đa 4 sản phẩm',
+        'Hãy bỏ bớt một sản phẩm khỏi danh sách so sánh.'
+      );
+      return;
+    }
+
+    button.classList.toggle('is-comparing', result.added);
+    button.setAttribute('aria-pressed', String(result.added));
+    toast.info(
+      result.added ? 'Đã thêm vào so sánh' : 'Đã bỏ khỏi so sánh',
       product.name
     );
   });

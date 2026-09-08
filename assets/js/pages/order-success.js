@@ -79,7 +79,12 @@ export async function init() {
           <span>${totals.shipping === 0 ? 'Miễn phí' : formatPrice(totals.shipping)}</span></div>
         <div class="summary__row summary__row--total">
           <span>Tổng cộng</span><span>${formatPrice(totals.total)}</span></div>
-        <a class="btn btn--block" href="shop.html" style="margin-top:var(--sp-5)">Tiếp tục mua sắm</a>
+        <a class="btn btn--block" href="orders.html" style="margin-top:var(--sp-5)">
+          <i class="fa-solid fa-receipt" aria-hidden="true"></i> Xem đơn hàng của tôi
+        </a>
+        <a class="btn btn--ghost btn--block" href="shop.html" style="margin-top:var(--sp-3)">
+          Tiếp tục mua sắm
+        </a>
       </aside>
     </div>
   `;

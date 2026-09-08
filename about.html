@@ -30,14 +30,11 @@
     <script>
       try {
         var saved = JSON.parse(localStorage.getItem('shopvn:theme'));
-        var theme =
-          saved === 'dark' || saved === 'light'
-            ? saved
-            : matchMedia('(prefers-color-scheme: dark)').matches
-              ? 'dark'
-              : 'light';
-        document.documentElement.dataset.theme = theme;
-      } catch (e) {}
+        // Light by default; dark only when the visitor picked it themselves.
+        document.documentElement.dataset.theme = saved === 'dark' ? 'dark' : 'light';
+      } catch (e) {
+        document.documentElement.dataset.theme = 'light';
+      }
     </script>
   </head>
 
@@ -71,11 +68,11 @@
             <p class="milestone__label">Năm thành lập</p>
           </div>
           <div>
-            <p class="milestone__value">24+</p>
+            <p class="milestone__value" id="ms-products">—</p>
             <p class="milestone__label">Sản phẩm đang bán</p>
           </div>
           <div>
-            <p class="milestone__value">15</p>
+            <p class="milestone__value" id="ms-brands">—</p>
             <p class="milestone__label">Thương hiệu hợp tác</p>
           </div>
           <div>

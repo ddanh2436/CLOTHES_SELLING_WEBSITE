@@ -1053,6 +1053,1055 @@
         "Form dáng chuẩn, dễ phối nhiều phong cách",
         "Giữ phom và màu sau nhiều lần giặt"
       ]
+    },
+    {
+      "id": "prod-25",
+      "slug": "ao-so-mi-hoa-tiet-nam",
+      "name": "Áo sơ mi họa tiết nấm",
+      "category": "quan-ao",
+      "brand": "Yame",
+      "price": 329000,
+      "oldPrice": 439000,
+      "rating": 4.6,
+      "reviewCount": 87,
+      "stock": 18,
+      "sku": "YAM-0025",
+      "tags": [
+        "new",
+        "featured"
+      ],
+      "colors": [
+        {
+          "name": "Kem",
+          "hex": "#e6d7bf"
+        },
+        {
+          "name": "Be",
+          "hex": "#cbb79a"
+        }
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "images": [
+        "img/category-1.jpg"
+      ],
+      "description": "Áo sơ mi ngắn tay nền kem in họa tiết nấm nhiều màu, cổ đức, có túi ngực. Chất vải mềm rủ, mặc mát, hợp đi chơi và đi biển.",
+      "highlights": [
+        "Họa tiết in sắc nét, không bong tróc",
+        "Vải mềm rủ, thoáng mát",
+        "Dễ phối cùng quần short hoặc quần jeans"
+      ]
+    },
+    {
+      "id": "prod-26",
+      "slug": "tui-deo-cheo-hoa-cuc",
+      "name": "Túi đeo chéo hoa cúc",
+      "category": "tui-xach",
+      "brand": "Vascara",
+      "price": 459000,
+      "oldPrice": 599000,
+      "rating": 4.4,
+      "reviewCount": 52,
+      "stock": 25,
+      "sku": "VAS-0026",
+      "tags": [
+        "new"
+      ],
+      "colors": [
+        {
+          "name": "Xanh rêu",
+          "hex": "#4a5d3a"
+        },
+        {
+          "name": "Kem",
+          "hex": "#e6d7bf"
+        }
+      ],
+      "sizes": [],
+      "images": [
+        "img/category-2.jpg"
+      ],
+      "description": "Túi đeo chéo dáng hộp màu xanh rêu, dây đeo bản to in hoa cúc trắng, khóa kéo kim loại. Đủ chỗ cho điện thoại, ví và mỹ phẩm nhỏ.",
+      "highlights": [
+        "Dây đeo bản to, điều chỉnh được độ dài",
+        "Dáng hộp giữ phom tốt",
+        "Ngăn phụ phía sau đựng thẻ"
+      ]
+    },
+    {
+      "id": "prod-27",
+      "slug": "sandal-quai-ngang-hoa-tiet",
+      "name": "Sandal quai ngang họa tiết",
+      "category": "giay-dep",
+      "brand": "Juno",
+      "price": 549000,
+      "oldPrice": 749000,
+      "rating": 4.2,
+      "reviewCount": 34,
+      "stock": 12,
+      "sku": "JUN-0027",
+      "tags": [
+        "popular"
+      ],
+      "colors": [
+        {
+          "name": "Xanh ngọc",
+          "hex": "#2f8f88"
+        }
+      ],
+      "sizes": [
+        "38",
+        "39",
+        "40",
+        "41",
+        "42",
+        "43"
+      ],
+      "images": [
+        "img/category-3.jpg"
+      ],
+      "description": "Sandal quai ngang màu xanh ngọc, mặt quai ghép da nhiều màu và đính hoa. Đế đúc nguyên khối, gót thấp 3cm đi cả ngày không mỏi.",
+      "highlights": [
+        "Gót thấp 3cm, dễ đi",
+        "Da ghép thủ công, đường chỉ nổi",
+        "Đế cao su chống trượt"
+      ]
+    },
+    {
+      "id": "prod-28",
+      "slug": "mu-turban-hoa-tiet-hoa",
+      "name": "Mũ turban họa tiết hoa",
+      "category": "mu-khan",
+      "brand": "Canifa",
+      "price": 189000,
+      "oldPrice": 259000,
+      "rating": 4.5,
+      "reviewCount": 66,
+      "stock": 40,
+      "sku": "CAN-0028",
+      "tags": [
+        "deals"
+      ],
+      "colors": [
+        {
+          "name": "Xanh navy",
+          "hex": "#22304a"
+        }
+      ],
+      "sizes": [],
+      "images": [
+        "img/category-4.jpg",
+        "img/showcase-img-4.jpg"
+      ],
+      "description": "Mũ turban vải cotton nền xanh navy in hoa và họa tiết thổ cẩm. Co giãn nhẹ, ôm đầu mà không siết, dùng được cả bốn mùa.",
+      "highlights": [
+        "Vải cotton co giãn, không siết đầu",
+        "Che nắng và giữ ấm tùy mùa",
+        "Giặt máy được"
+      ]
+    },
+    {
+      "id": "prod-29",
+      "slug": "giay-luoi-da-lon-tree",
+      "name": "Giày lười da lộn Tree",
+      "category": "giay-dep",
+      "brand": "Owen",
+      "price": 899000,
+      "oldPrice": 1190000,
+      "rating": 4.7,
+      "reviewCount": 143,
+      "stock": 9,
+      "sku": "OWE-0029",
+      "tags": [
+        "featured",
+        "selling"
+      ],
+      "colors": [
+        {
+          "name": "Be",
+          "hex": "#cbb79a"
+        },
+        {
+          "name": "Kem",
+          "hex": "#e6d7bf"
+        }
+      ],
+      "sizes": [
+        "38",
+        "39",
+        "40",
+        "41",
+        "42",
+        "43"
+      ],
+      "images": [
+        "img/category-5.jpg",
+        "img/showcase-img-7.jpg"
+      ],
+      "description": "Giày lười da lộn màu be, dây buộc trang trí có chốt hãm, thêu logo cây ở thân giày. Đế cao su đúc liền ôm sát bàn chân, đi êm và nhẹ.",
+      "highlights": [
+        "Da lộn mềm, ôm chân ngay lần đầu mang",
+        "Đế cao su đúc liền, rất nhẹ",
+        "Xỏ chân nhanh nhờ dây chốt hãm"
+      ]
+    },
+    {
+      "id": "prod-30",
+      "slug": "quan-culottes-linen-theu-hoa",
+      "name": "Quần culottes linen thêu hoa",
+      "category": "quan-ao",
+      "brand": "Ivy Moda",
+      "price": 549000,
+      "oldPrice": 699000,
+      "rating": 4.3,
+      "reviewCount": 41,
+      "stock": 22,
+      "sku": "IVY-0030",
+      "tags": [
+        "new"
+      ],
+      "colors": [
+        {
+          "name": "Xám",
+          "hex": "#8d9096"
+        },
+        {
+          "name": "Be",
+          "hex": "#cbb79a"
+        }
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "images": [
+        "img/category-7.jpg"
+      ],
+      "description": "Quần culottes vải linen màu xám rêu, lưng thun, ống rộng lửng, thêu cụm hoa ở gấu quần. Mặc mát, dáng thanh lịch cho mùa hè.",
+      "highlights": [
+        "Vải linen thoáng, thấm hút tốt",
+        "Lưng thun co giãn, dễ mặc",
+        "Thêu tay ở gấu quần"
+      ]
+    },
+    {
+      "id": "prod-31",
+      "slug": "mu-bucket-hai-mat-hoa-tiet-nhiet-doi",
+      "name": "Mũ bucket hai mặt họa tiết nhiệt đới",
+      "category": "mu-khan",
+      "brand": "Dirty Coins",
+      "price": 259000,
+      "oldPrice": 349000,
+      "rating": 4.4,
+      "reviewCount": 78,
+      "stock": 33,
+      "sku": "DIR-0031",
+      "tags": [
+        "hot",
+        "new"
+      ],
+      "colors": [
+        {
+          "name": "Đen",
+          "hex": "#22252a"
+        },
+        {
+          "name": "Xanh ngọc",
+          "hex": "#2f8f88"
+        }
+      ],
+      "sizes": [],
+      "images": [
+        "img/category-8.jpg",
+        "img/category-8.webp"
+      ],
+      "description": "Mũ bucket đội được hai mặt: một mặt nền xanh, một mặt nền đen, cùng họa tiết lá và hoa nhiệt đới. Vành mềm, gấp gọn bỏ túi được.",
+      "highlights": [
+        "Đội được cả hai mặt, hai phong cách",
+        "Vành mềm, gấp gọn không mất phom",
+        "Vải dày dặn, cản nắng tốt"
+      ]
+    },
+    {
+      "id": "prod-32",
+      "slug": "tui-deo-cheo-da-van-ca-sau",
+      "name": "Túi đeo chéo da vân cá sấu",
+      "category": "tui-xach",
+      "brand": "Juno",
+      "price": 699000,
+      "oldPrice": 999000,
+      "rating": 4.6,
+      "reviewCount": 58,
+      "stock": 14,
+      "sku": "JUN-0032",
+      "tags": [
+        "trendy",
+        "featured"
+      ],
+      "colors": [
+        {
+          "name": "Xanh rêu",
+          "hex": "#4a5d3a"
+        }
+      ],
+      "sizes": [],
+      "images": [
+        "img/showcase-img-8.jpg"
+      ],
+      "description": "Túi đeo chéo màu xanh rêu, thân dập vân cá sấu, khóa gỗ tròn và quai xích nhựa cùng tông. Dáng nhỏ gọn, hợp đi chơi buổi tối.",
+      "highlights": [
+        "Khóa gỗ và quai xích tạo điểm nhấn",
+        "Da dập vân, chống xước tốt",
+        "Có thêm dây đeo dài tháo rời"
+      ]
+    },
+    {
+      "id": "prod-33",
+      "slug": "ao-so-mi-corduroy-phoi-mau",
+      "name": "Áo sơ mi corduroy phối màu",
+      "category": "quan-ao",
+      "brand": "Levents",
+      "price": 429000,
+      "oldPrice": 559000,
+      "rating": 4.5,
+      "reviewCount": 112,
+      "stock": 27,
+      "sku": "LEV-0033",
+      "tags": [
+        "hot",
+        "selling"
+      ],
+      "colors": [
+        {
+          "name": "Cam gạch",
+          "hex": "#c1603a"
+        },
+        {
+          "name": "Xanh biển",
+          "hex": "#6b93b8"
+        }
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "images": [
+        "img/showcase-img-9.jpg"
+      ],
+      "description": "Áo sơ mi nhung tăm dáng rộng, phối hai màu cam gạch và xanh biển, túi ngực lệch màu. Mặc khoác ngoài áo thun rất hợp tiết trời se lạnh.",
+      "highlights": [
+        "Nhung tăm dày dặn, giữ ấm nhẹ",
+        "Dáng oversize, mặc khoác ngoài đẹp",
+        "Phối màu bất đối xứng nổi bật"
+      ]
+    },
+    {
+      "id": "prod-34",
+      "slug": "quan-ong-rong-hoa-nhiet-doi",
+      "name": "Quần ống rộng hoa nhiệt đới",
+      "category": "quan-ao",
+      "brand": "Ivy Moda",
+      "price": 489000,
+      "oldPrice": 649000,
+      "rating": 4.4,
+      "reviewCount": 63,
+      "stock": 19,
+      "sku": "IVY-0034",
+      "tags": [
+        "new",
+        "popular"
+      ],
+      "colors": [
+        {
+          "name": "Kem",
+          "hex": "#e6d7bf"
+        },
+        {
+          "name": "Đen",
+          "hex": "#22252a"
+        }
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "images": [
+        "img/product-11-1.jpg",
+        "img/product-11-2.jpg"
+      ],
+      "description": "Quần ống rộng vải mềm in hoa lá nhiệt đới, lưng thun kèm dây buộc. Có hai màu nền kem và nền đen, dáng suông dài che khuyết điểm tốt.",
+      "highlights": [
+        "Vải mềm, rũ đẹp khi di chuyển",
+        "Lưng thun kèm dây buộc trang trí",
+        "Hai màu nền cho bạn lựa chọn"
+      ]
+    },
+    {
+      "id": "prod-35",
+      "slug": "ao-so-mi-cuba-tay-ngan",
+      "name": "Áo sơ mi Cuba tay ngắn",
+      "category": "quan-ao",
+      "brand": "Routine",
+      "price": 289000,
+      "oldPrice": 369000,
+      "rating": 4.1,
+      "reviewCount": 29,
+      "stock": 31,
+      "sku": "ROU-0035",
+      "tags": [
+        "deals"
+      ],
+      "colors": [
+        {
+          "name": "Trắng",
+          "hex": "#f4f4f2"
+        },
+        {
+          "name": "Xanh biển",
+          "hex": "#6b93b8"
+        }
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "images": [
+        "img/product-2-1.jpg",
+        "img/product-2-2.jpg"
+      ],
+      "description": "Áo sơ mi cổ Cuba tay ngắn, chất vải đũi mềm, form rộng vừa. Kiểu áo cơ bản dễ mặc, hợp đi làm lẫn đi chơi.",
+      "highlights": [
+        "Chất liệu thoáng mát, thấm hút mồ hôi tốt",
+        "Form dáng chuẩn, dễ phối nhiều phong cách",
+        "Giữ phom và màu sau nhiều lần giặt"
+      ]
+    },
+    {
+      "id": "prod-36",
+      "slug": "quan-kaki-ong-dung",
+      "name": "Quần kaki ống đứng",
+      "category": "quan-ao",
+      "brand": "Coolmate",
+      "price": 359000,
+      "oldPrice": 459000,
+      "rating": 4.5,
+      "reviewCount": 96,
+      "stock": 45,
+      "sku": "COO-0036",
+      "tags": [
+        "selling"
+      ],
+      "colors": [
+        {
+          "name": "Be",
+          "hex": "#cbb79a"
+        },
+        {
+          "name": "Đen",
+          "hex": "#22252a"
+        },
+        {
+          "name": "Xanh rêu",
+          "hex": "#4a5d3a"
+        }
+      ],
+      "sizes": [
+        "28",
+        "29",
+        "30",
+        "31",
+        "32"
+      ],
+      "images": [
+        "img/product-4-1.jpg",
+        "img/product-4-2.jpg"
+      ],
+      "description": "Quần kaki ống đứng, lưng thun sau, co giãn nhẹ theo cử động. Vải dày vừa phải, không nhăn, mặc quanh năm.",
+      "highlights": [
+        "Chất liệu thoáng mát, thấm hút mồ hôi tốt",
+        "Form dáng chuẩn, dễ phối nhiều phong cách",
+        "Giữ phom và màu sau nhiều lần giặt"
+      ]
+    },
+    {
+      "id": "prod-37",
+      "slug": "ao-henley-tay-dai",
+      "name": "Áo Henley tay dài",
+      "category": "quan-ao",
+      "brand": "Owen",
+      "price": 259000,
+      "oldPrice": 329000,
+      "rating": 4.3,
+      "reviewCount": 74,
+      "stock": 38,
+      "sku": "OWE-0037",
+      "tags": [],
+      "colors": [
+        {
+          "name": "Trắng",
+          "hex": "#f4f4f2"
+        },
+        {
+          "name": "Đen",
+          "hex": "#22252a"
+        },
+        {
+          "name": "Xanh navy",
+          "hex": "#22304a"
+        }
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "images": [
+        "img/product-8-1.jpg",
+        "img/product-8-2.jpg"
+      ],
+      "description": "Áo Henley tay dài cổ trụ ba khuy, chất cotton pha co giãn. Dáng ôm nhẹ tôn form, mặc riêng hoặc lót trong áo khoác đều hợp.",
+      "highlights": [
+        "Chất liệu thoáng mát, thấm hút mồ hôi tốt",
+        "Form dáng chuẩn, dễ phối nhiều phong cách",
+        "Giữ phom và màu sau nhiều lần giặt"
+      ]
+    },
+    {
+      "id": "prod-38",
+      "slug": "ao-thun-in-hoa-tiet-shiba",
+      "name": "Áo thun in họa tiết Shiba",
+      "category": "quan-ao",
+      "brand": "Levents",
+      "price": 229000,
+      "oldPrice": 299000,
+      "rating": 4.2,
+      "reviewCount": 55,
+      "stock": 0,
+      "sku": "LEV-0038",
+      "tags": [
+        "hot"
+      ],
+      "colors": [
+        {
+          "name": "Kem",
+          "hex": "#e6d7bf"
+        },
+        {
+          "name": "Nâu",
+          "hex": "#6f4e37"
+        }
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "images": [
+        "img/product-9-1.jpg",
+        "img/product-9-2.jpg"
+      ],
+      "description": "Áo thun cotton in hình chú chó Shiba ở mặt trước, form rộng. Hình in kéo lụa bền màu, không bong sau nhiều lần giặt.",
+      "highlights": [
+        "Chất liệu thoáng mát, thấm hút mồ hôi tốt",
+        "Form dáng chuẩn, dễ phối nhiều phong cách",
+        "Giữ phom và màu sau nhiều lần giặt"
+      ]
+    },
+    {
+      "id": "prod-39",
+      "slug": "giay-sneaker-co-thap",
+      "name": "Giày sneaker cổ thấp",
+      "category": "giay-dep",
+      "brand": "Biti's",
+      "price": 749000,
+      "oldPrice": 949000,
+      "rating": 4.4,
+      "reviewCount": 128,
+      "stock": 16,
+      "sku": "BIT-0039",
+      "tags": [
+        "selling"
+      ],
+      "colors": [
+        {
+          "name": "Trắng",
+          "hex": "#f4f4f2"
+        },
+        {
+          "name": "Xám",
+          "hex": "#8d9096"
+        }
+      ],
+      "sizes": [
+        "38",
+        "39",
+        "40",
+        "41",
+        "42",
+        "43"
+      ],
+      "images": [
+        "img/product-3-1.jpg",
+        "img/product-3-2.jpg"
+      ],
+      "description": "Giày sneaker cổ thấp phối da và vải lưới, đế phylon nhẹ. Kiểu dáng tối giản, dễ phối với mọi loại trang phục.",
+      "highlights": [
+        "Đế êm, chống trơn trượt",
+        "Thân giày thoáng khí, nhẹ chân",
+        "Dễ vệ sinh, bền màu"
+      ]
+    },
+    {
+      "id": "prod-40",
+      "slug": "dep-quai-ngang-em-chan",
+      "name": "Dép quai ngang êm chân",
+      "category": "giay-dep",
+      "brand": "Biti's",
+      "price": 199000,
+      "oldPrice": 279000,
+      "rating": 3.9,
+      "reviewCount": 41,
+      "stock": 52,
+      "sku": "BIT-0040",
+      "tags": [
+        "deals"
+      ],
+      "colors": [
+        {
+          "name": "Đen",
+          "hex": "#22252a"
+        },
+        {
+          "name": "Xám",
+          "hex": "#8d9096"
+        }
+      ],
+      "sizes": [
+        "38",
+        "39",
+        "40",
+        "41",
+        "42",
+        "43"
+      ],
+      "images": [
+        "img/product-10-1.jpg",
+        "img/product-10-2.jpg"
+      ],
+      "description": "Dép quai ngang đế EVA siêu nhẹ, mặt đế có gờ massage. Chống nước hoàn toàn, tiện mang đi biển hoặc đi trong nhà.",
+      "highlights": [
+        "Đế êm, chống trơn trượt",
+        "Thân giày thoáng khí, nhẹ chân",
+        "Dễ vệ sinh, bền màu"
+      ]
+    },
+    {
+      "id": "prod-41",
+      "slug": "khan-choang-hoa-tiet",
+      "name": "Khăn choàng họa tiết",
+      "category": "mu-khan",
+      "brand": "Canifa",
+      "price": 159000,
+      "oldPrice": 219000,
+      "rating": 3.8,
+      "reviewCount": 22,
+      "stock": 27,
+      "sku": "CAN-0041",
+      "tags": [
+        "deals"
+      ],
+      "colors": [
+        {
+          "name": "Đỏ",
+          "hex": "#b8323c"
+        },
+        {
+          "name": "Vàng",
+          "hex": "#e0b23c"
+        }
+      ],
+      "sizes": [],
+      "images": [
+        "img/product-5-1.jpg",
+        "img/product-5-2.jpg"
+      ],
+      "description": "Khăn choàng vải mềm in họa tiết, khổ rộng quàng cổ hoặc trùm đầu đều được. Nhẹ, không xù lông, dễ mang theo.",
+      "highlights": [
+        "Chất liệu mềm, không gây bí",
+        "Form vừa vặn, dễ đội",
+        "Chống nắng hiệu quả"
+      ]
+    },
+    {
+      "id": "prod-42",
+      "slug": "tui-xach-nu-quai-xich",
+      "name": "Túi xách nữ quai xích",
+      "category": "tui-xach",
+      "brand": "Vascara",
+      "price": 899000,
+      "oldPrice": 1290000,
+      "rating": 4.7,
+      "reviewCount": 37,
+      "stock": 8,
+      "sku": "VAS-0042",
+      "tags": [
+        "trendy"
+      ],
+      "colors": [
+        {
+          "name": "Nâu",
+          "hex": "#6f4e37"
+        },
+        {
+          "name": "Đen",
+          "hex": "#22252a"
+        }
+      ],
+      "sizes": [],
+      "images": [
+        "img/product-13-1.jpg",
+        "img/product-13-2.jpg"
+      ],
+      "description": "Túi xách nữ dáng đứng, quai xích kim loại tháo rời, khóa cài nam châm. Da tổng hợp cao cấp, giữ phom tốt.",
+      "highlights": [
+        "Chất liệu bền đẹp, đường may tỉ mỉ",
+        "Nhiều ngăn tiện dụng",
+        "Dây đeo điều chỉnh được"
+      ]
+    },
+    {
+      "id": "prod-43",
+      "slug": "dam-nhung-hoa-du-tiec",
+      "name": "Đầm nhung hoa dự tiệc",
+      "category": "quan-ao",
+      "brand": "Zara",
+      "price": 799000,
+      "oldPrice": 1090000,
+      "rating": 4.6,
+      "reviewCount": 48,
+      "stock": 11,
+      "sku": "ZAR-0043",
+      "tags": [
+        "featured"
+      ],
+      "colors": [
+        {
+          "name": "Hồng",
+          "hex": "#e8a0b4"
+        },
+        {
+          "name": "Đỏ",
+          "hex": "#b8323c"
+        }
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "images": [
+        "img/product-12-1.jpg",
+        "img/product-12-2.jpg"
+      ],
+      "description": "Đầm ngắn vải nhung dệt hoa văn nổi, đính kim sa trang trí, cổ tròn tay sát nách. Dáng ôm nhẹ, hợp dự tiệc và chụp ảnh.",
+      "highlights": [
+        "Chất liệu thoáng mát, thấm hút mồ hôi tốt",
+        "Form dáng chuẩn, dễ phối nhiều phong cách",
+        "Giữ phom và màu sau nhiều lần giặt"
+      ]
+    },
+    {
+      "id": "prod-44",
+      "slug": "ao-so-mi-linen-basic",
+      "name": "Áo sơ mi linen basic",
+      "category": "quan-ao",
+      "brand": "Canifa",
+      "price": 319000,
+      "oldPrice": 399000,
+      "rating": 4.0,
+      "reviewCount": 33,
+      "stock": 29,
+      "sku": "CAN-0044",
+      "tags": [],
+      "colors": [
+        {
+          "name": "Trắng",
+          "hex": "#f4f4f2"
+        },
+        {
+          "name": "Xanh rêu",
+          "hex": "#4a5d3a"
+        }
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "images": [
+        "img/product-6-1.jpg",
+        "img/product-6-2.jpg"
+      ],
+      "description": "Áo sơ mi linen trơn, cổ đức, tay dài có thể xắn. Vải mát, càng giặt càng mềm, hợp khí hậu nóng ẩm.",
+      "highlights": [
+        "Chất liệu thoáng mát, thấm hút mồ hôi tốt",
+        "Form dáng chuẩn, dễ phối nhiều phong cách",
+        "Giữ phom và màu sau nhiều lần giặt"
+      ]
+    },
+    {
+      "id": "prod-45",
+      "slug": "ao-gile-hai-lop-giu-am",
+      "name": "Áo gile hai lớp giữ ấm",
+      "category": "quan-ao",
+      "brand": "Hugo Boss",
+      "price": 1290000,
+      "oldPrice": 1590000,
+      "rating": 4.8,
+      "reviewCount": 26,
+      "stock": 6,
+      "sku": "HUG-0045",
+      "tags": [
+        "trendy",
+        "featured"
+      ],
+      "colors": [
+        {
+          "name": "Đen",
+          "hex": "#22252a"
+        },
+        {
+          "name": "Xám",
+          "hex": "#8d9096"
+        }
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "images": [
+        "img/Vest.png",
+        "img/Vest (2).png"
+      ],
+      "description": "Áo gile hai lớp, lớp ngoài chống gió nhẹ, lớp lót giữ nhiệt. Cắt may vừa vặn, mặc chồng áo sơ mi rất gọn.",
+      "highlights": [
+        "Chất liệu thoáng mát, thấm hút mồ hôi tốt",
+        "Form dáng chuẩn, dễ phối nhiều phong cách",
+        "Giữ phom và màu sau nhiều lần giặt"
+      ]
+    },
+    {
+      "id": "prod-46",
+      "slug": "ao-so-mi-hoa-tiet-co-dien",
+      "name": "Áo sơ mi họa tiết cổ điển",
+      "category": "quan-ao",
+      "brand": "Dirty Coins",
+      "price": 349000,
+      "oldPrice": 449000,
+      "rating": 4.2,
+      "reviewCount": 61,
+      "stock": 24,
+      "sku": "DIR-0046",
+      "tags": [
+        "popular"
+      ],
+      "colors": [
+        {
+          "name": "Đen",
+          "hex": "#22252a"
+        },
+        {
+          "name": "Trắng",
+          "hex": "#f4f4f2"
+        }
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "images": [
+        "img/Thuongbg (1).png",
+        "img/Thuongbg (2).png"
+      ],
+      "description": "Áo sơ mi in họa tiết cổ điển, chất cotton dày dặn, form relaxed. Hình in áp dụng công nghệ kéo lụa, sắc nét và bền màu.",
+      "highlights": [
+        "Chất liệu thoáng mát, thấm hút mồ hôi tốt",
+        "Form dáng chuẩn, dễ phối nhiều phong cách",
+        "Giữ phom và màu sau nhiều lần giặt"
+      ]
+    },
+    {
+      "id": "prod-47",
+      "slug": "tui-tote-vai-canvas-hoa",
+      "name": "Túi tote vải canvas hoa",
+      "category": "tui-xach",
+      "brand": "SWE",
+      "price": 289000,
+      "oldPrice": 379000,
+      "rating": 4.1,
+      "reviewCount": 44,
+      "stock": 36,
+      "sku": "SWE-0047",
+      "tags": [
+        "new"
+      ],
+      "colors": [
+        {
+          "name": "Kem",
+          "hex": "#e6d7bf"
+        },
+        {
+          "name": "Vàng",
+          "hex": "#e0b23c"
+        }
+      ],
+      "sizes": [],
+      "images": [
+        "img/showcase-img-1.jpg"
+      ],
+      "description": "Túi tote vải canvas dày in hoa, quai vai bản to, có ngăn khóa kéo bên trong. Đựng vừa laptop 14 inch, giặt máy được.",
+      "highlights": [
+        "Chất liệu bền đẹp, đường may tỉ mỉ",
+        "Nhiều ngăn tiện dụng",
+        "Dây đeo điều chỉnh được"
+      ]
+    },
+    {
+      "id": "prod-48",
+      "slug": "vo-goi-trang-tri",
+      "name": "Vỏ gối trang trí",
+      "category": "phu-kien",
+      "brand": "Stusu",
+      "price": 189000,
+      "oldPrice": 259000,
+      "rating": 4.3,
+      "reviewCount": 30,
+      "stock": 60,
+      "sku": "STU-0048",
+      "tags": [
+        "deals"
+      ],
+      "colors": [
+        {
+          "name": "Kem",
+          "hex": "#e6d7bf"
+        },
+        {
+          "name": "Hồng",
+          "hex": "#e8a0b4"
+        }
+      ],
+      "sizes": [],
+      "images": [
+        "img/showcase-img-2.jpg"
+      ],
+      "description": "Vỏ gối trang trí 45x45cm, vải cotton mềm, khóa kéo giấu. Dễ tháo giặt, làm điểm nhấn cho sofa hoặc giường.",
+      "highlights": [
+        "Vải mềm mịn, an toàn cho da",
+        "Dễ tháo giặt",
+        "Màu sắc trang nhã"
+      ]
+    },
+    {
+      "id": "prod-49",
+      "slug": "ao-thun-cotton-hoa-cuc",
+      "name": "Áo thun cotton hoa cúc",
+      "category": "quan-ao",
+      "brand": "SWE",
+      "price": 249000,
+      "oldPrice": 329000,
+      "rating": 4.4,
+      "reviewCount": 89,
+      "stock": 41,
+      "sku": "SWE-0049",
+      "tags": [
+        "selling",
+        "new"
+      ],
+      "colors": [
+        {
+          "name": "Trắng",
+          "hex": "#f4f4f2"
+        },
+        {
+          "name": "Vàng",
+          "hex": "#e0b23c"
+        }
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "images": [
+        "img/showcase-img-6.jpg"
+      ],
+      "description": "Áo thun cotton 100% in hoa cúc, cổ tròn, form unisex. Vải dày vừa, không xuyên thấu, mặc mát cả ngày.",
+      "highlights": [
+        "Chất liệu thoáng mát, thấm hút mồ hôi tốt",
+        "Form dáng chuẩn, dễ phối nhiều phong cách",
+        "Giữ phom và màu sau nhiều lần giặt"
+      ]
+    },
+    {
+      "id": "prod-50",
+      "slug": "tui-deo-vai-mau-vang",
+      "name": "Túi đeo vai màu vàng",
+      "category": "tui-xach",
+      "brand": "Hi Hi ha ha",
+      "price": 329000,
+      "oldPrice": 459000,
+      "rating": 3.7,
+      "reviewCount": 18,
+      "stock": 0,
+      "sku": "HIH-0050",
+      "tags": [],
+      "colors": [
+        {
+          "name": "Vàng",
+          "hex": "#e0b23c"
+        }
+      ],
+      "sizes": [],
+      "images": [
+        "img/showcase-img-3.jpg"
+      ],
+      "description": "Túi đeo vai màu vàng nổi bật, dáng bán nguyệt, khóa cài từ tính. Kích thước nhỏ gọn, hợp đi chơi cuối tuần.",
+      "highlights": [
+        "Chất liệu bền đẹp, đường may tỉ mỉ",
+        "Nhiều ngăn tiện dụng",
+        "Dây đeo điều chỉnh được"
+      ]
     }
   ]
 }

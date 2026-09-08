@@ -29,14 +29,11 @@
     <script>
       try {
         var saved = JSON.parse(localStorage.getItem('shopvn:theme'));
-        var theme =
-          saved === 'dark' || saved === 'light'
-            ? saved
-            : matchMedia('(prefers-color-scheme: dark)').matches
-              ? 'dark'
-              : 'light';
-        document.documentElement.dataset.theme = theme;
-      } catch (e) {}
+        // Light by default; dark only when the visitor picked it themselves.
+        document.documentElement.dataset.theme = saved === 'dark' ? 'dark' : 'light';
+      } catch (e) {
+        document.documentElement.dataset.theme = 'light';
+      }
     </script>
   </head>
 

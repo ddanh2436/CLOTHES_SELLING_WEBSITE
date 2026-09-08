@@ -1,20 +1,21 @@
 /**
  * theme.js — light/dark preference.
  *
- * The stored choice wins; with no stored choice the OS setting is followed and
- * kept live, so a user switching their system theme sees the site follow.
+ * The site deliberately defaults to LIGHT rather than following the operating
+ * system, because the brand palette is designed light-first; a visitor whose
+ * OS is in dark mode would otherwise land on a dark page they never asked for.
+ * Dark mode stays available from the header toggle, and once chosen it is
+ * remembered.
  */
 
 import { readJson, writeJson, STORAGE_KEYS } from '../core/storage.js';
 
-const media = window.matchMedia('(prefers-color-scheme: dark)');
+export const DEFAULT_THEME = 'light';
 
-function systemTheme() {
-  return media.matches ? 'dark' : 'light';
-}
+const isValid = (value) => value === 'dark' || value === 'light';
 
 export function getTheme() {
-  return document.documentElement.dataset.theme ?? systemTheme();
+  return document.documentElement.dataset.theme ?? DEFAULT_THEME;
 }
 
 export function applyTheme(theme) {
@@ -36,9 +37,5 @@ export function toggleTheme() {
 
 export function initTheme() {
   const stored = readJson(STORAGE_KEYS.theme, null);
-  applyTheme(stored === 'dark' || stored === 'light' ? stored : systemTheme());
-
-  media.addEventListener('change', () => {
-    if (!readJson(STORAGE_KEYS.theme, null)) applyTheme(systemTheme());
-  });
+  applyTheme(isValid(stored) ? stored : DEFAULT_THEME);
 }

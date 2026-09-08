@@ -6,7 +6,17 @@
  */
 
 import assert from 'node:assert/strict';
-import { renderPage, check, report, click, fire } from './helpers/env.mjs';
+import { renderPage, check, report, click, fire, tick } from './helpers/env.mjs';
+import { readFileSync } from 'node:fs';
+import { ROOT } from './helpers/env.mjs';
+
+// Expectations are derived from the data file so the suite keeps working
+// as products are added.
+const catalogue = JSON.parse(readFileSync(`${ROOT}data/products.json`, 'utf8'));
+const TOTAL = catalogue.products.length;
+const PER_PAGE = 12;
+const countIn = (category) =>
+  catalogue.products.filter((p) => p.category === category).length;
 
 /* ==================================================================== home */
 {
@@ -33,6 +43,12 @@ import { renderPage, check, report, click, fire } from './helpers/env.mjs';
     assert.ok(doc.querySelectorAll('#showcase .mini-card').length > 0));
   check('promo cards rendered', () =>
     assert.ok(doc.querySelector('#deal-highlight .promo__card')));
+  check('hero stats filled from the catalogue', () => {
+    const inStock = catalogue.products.filter((p) => p.stock > 0).length;
+    assert.equal(doc.querySelector('#stat-products').textContent, `${inStock}+`);
+    assert.match(doc.querySelector('#stat-brands').textContent, /^\d+$/);
+    assert.match(doc.querySelector('#stat-rating').textContent, /^\d\.\d/);
+  });
   check('loading skeletons replaced', () =>
     assert.equal(doc.querySelectorAll('.skeleton-card').length, 0));
   check('product names are escaped, not raw HTML', () =>
@@ -66,6 +82,22 @@ import { renderPage, check, report, click, fire } from './helpers/env.mjs';
   check('quick view closes after adding', () =>
     assert.equal(doc.querySelector('.modal').classList.contains('is-open'), false));
 
+  /* --- compare --- */
+  const compareButtons = doc.querySelectorAll('#product-panels [data-action="compare"]');
+  click(compareButtons[0]);
+  await tick();
+  check('compare button becomes pressed', () =>
+    assert.equal(compareButtons[0].getAttribute('aria-pressed'), 'true'));
+  check('compare tray opens', () =>
+    assert.ok(doc.querySelector('.compare-bar.is-open')));
+
+  click(compareButtons[1]);
+  await tick();
+  check('tray counts both products', () =>
+    assert.match(doc.querySelector('.compare-bar__count').textContent, /2\/4/));
+  check('tray links to the compare page', () =>
+    assert.ok(doc.querySelector('.compare-bar a[href="compare.html"]')));
+
   /* --- tabs --- */
   const tabs = doc.querySelectorAll('#product-tabs .tab');
   click(tabs[1]);
@@ -89,7 +121,7 @@ import { renderPage, check, report, click, fire } from './helpers/env.mjs';
   check('first page shows 12 cards', () =>
     assert.equal(doc.querySelectorAll('#product-grid .product-card').length, 12));
   check('result count reported', () =>
-    assert.match(doc.querySelector('#result-count').textContent, /24/));
+    assert.match(doc.querySelector('#result-count').textContent, new RegExp(String(TOTAL))));
   check('pagination rendered', () =>
     assert.ok(doc.querySelectorAll('#pagination .pagination__btn').length > 0));
 
@@ -98,11 +130,37 @@ import { renderPage, check, report, click, fire } from './helpers/env.mjs';
   box.checked = true;
   fire(box, 'change');
   check('category filter narrows the grid', () =>
-    assert.equal(doc.querySelectorAll('#product-grid .product-card').length, 4));
+    assert.equal(
+      doc.querySelectorAll('#product-grid .product-card').length,
+      Math.min(PER_PAGE, countIn('giay-dep'))
+    ));
   check('active-filter chip appears', () =>
     assert.match(doc.querySelector('#active-filters .chip').textContent, /Giày/));
   check('filter is written to the URL', () =>
     assert.match(dom.window.location.search, /category=giay-dep/));
+
+  /* --- colour facet --- */
+  check('colour facet rendered', () =>
+    assert.ok(doc.querySelectorAll('.color-facet__item').length >= 3));
+
+  const beforeColour = doc.querySelectorAll('#product-grid .product-card').length;
+  const colourBtn = [...doc.querySelectorAll('.color-facet__item')].find(
+    (el) => !el.disabled && Number(el.querySelector('.filter-list__count').textContent) < TOTAL
+  );
+  click(colourBtn);
+  check('colour filter narrows the grid', () => {
+    const after = doc.querySelectorAll('#product-grid .product-card').length;
+    assert.ok(after > 0 && after <= beforeColour);
+  });
+  check('colour is written to the URL', () =>
+    assert.match(dom.window.location.search, /color=/));
+  check('colour chip appears', () =>
+    assert.ok([...doc.querySelectorAll('#active-filters .chip')].some((c) =>
+      c.textContent.includes('Màu'))));
+  const colourName = colourBtn.dataset.color;
+  click(doc.querySelector(`.color-facet__item[data-color="${colourName}"]`));
+  check('clicking the colour again removes it', () =>
+    assert.equal(/color=/.test(dom.window.location.search), false));
 
   /* --- sorting --- */
   const sort = doc.querySelector('#sort-select');
@@ -124,8 +182,11 @@ import { renderPage, check, report, click, fire } from './helpers/env.mjs';
 
   /* --- pagination --- */
   click(doc.querySelector('#pagination [data-page="2"]'));
-  check('page 2 shows the rest', () =>
-    assert.equal(doc.querySelectorAll('#product-grid .product-card').length, 12));
+  check('page 2 shows a full page', () =>
+    assert.equal(
+      doc.querySelectorAll('#product-grid .product-card').length,
+      Math.min(PER_PAGE, TOTAL - PER_PAGE)
+    ));
   check('page 2 recorded in the URL', () =>
     assert.match(dom.window.location.search, /page=2/));
 }
@@ -136,7 +197,7 @@ import { renderPage, check, report, click, fire } from './helpers/env.mjs';
   const { doc } = await renderPage('shop.html', '?q=nike');
   check('query from the URL is applied', () => {
     const cards = doc.querySelectorAll('#product-grid .product-card');
-    assert.ok(cards.length >= 1 && cards.length < 24);
+    assert.ok(cards.length >= 1 && cards.length < Math.min(PER_PAGE, TOTAL));
   });
   check('search chip shown', () =>
     assert.match(doc.querySelector('#active-filters .chip').textContent, /nike/i));
@@ -209,6 +270,56 @@ import { renderPage, check, report, click, fire } from './helpers/env.mjs';
   click(second);
   check('thumbnail swaps the main image', () =>
     assert.equal(main.getAttribute('src'), second.dataset.thumb));
+
+  /* --- lightbox --- */
+  click(doc.querySelector('#zoom-trigger'));
+  check('lightbox opens on the main image', () =>
+    assert.ok(doc.querySelector('.lightbox.is-open')));
+  const counterText = () => doc.querySelector('.lightbox__counter').textContent;
+  check('lightbox opens on the image currently shown', () =>
+    assert.equal(counterText(), '2 / 2'));
+  click(doc.querySelector('[data-lb="next"]'));
+  check('lightbox wraps to the next image', () =>
+    assert.equal(counterText(), '1 / 2'));
+  click(doc.querySelector('[data-lb="prev"]'));
+  check('lightbox steps back', () =>
+    assert.equal(counterText(), '2 / 2'));
+  click(doc.querySelector('[data-lb="close"]'));
+  check('lightbox closes', () =>
+    assert.equal(doc.querySelector('.lightbox').classList.contains('is-open'), false));
+
+  /* --- reviews --- */
+  click(doc.querySelector('#tab-reviews'));
+  check('reviews panel opens', () =>
+    assert.equal(doc.querySelector('#panel-reviews').hidden, false));
+  check('review form rendered', () => assert.ok(doc.querySelector('#review-form')));
+  check('star picker has five stars', () =>
+    assert.equal(doc.querySelectorAll('.star-picker__star').length, 5));
+  check('no reviews yet', () => assert.ok(doc.querySelector('.reviews__empty')));
+
+  // Submitting without a rating must be refused.
+  fire(doc.querySelector('#review-form'), 'submit');
+  check('review without a rating is rejected', () =>
+    assert.ok(doc.querySelector('#review-error').textContent.length > 0));
+
+  const averageBefore = Number(doc.querySelector('.reviews__average').textContent);
+  doc.querySelector('#star-5').checked = true;
+  doc.querySelector('#review-name').value = 'Người mua thử';
+  doc.querySelector('#review-comment').value = 'Giày đi rất êm, đúng size, giao nhanh.';
+  fire(doc.querySelector('#review-form'), 'submit');
+
+  check('review appears in the list', () =>
+    assert.equal(doc.querySelectorAll('.review').length, 1));
+  check('reviewer name shown', () =>
+    assert.match(doc.querySelector('.review__name').textContent, /Người mua thử/));
+  check('average rating moves up', () =>
+    assert.ok(Number(doc.querySelector('.reviews__average').textContent) >= averageBefore));
+  check('header rating count includes it', () =>
+    assert.match(doc.querySelector('.product__review-link').textContent, /\d+ đánh giá/));
+
+  click(doc.querySelector('[data-delete-review]'));
+  check('review can be deleted', () =>
+    assert.ok(doc.querySelector('.reviews__empty')));
 
   /* --- detail tabs --- */
   click(doc.querySelector('#tab-spec'));
@@ -383,6 +494,59 @@ import { renderPage, check, report, click, fire } from './helpers/env.mjs';
       assert.ok(doc.getElementById(id), `missing #${id}`)));
   check('shares the site header', () => assert.ok(doc.querySelector('.site-header')));
   check('shares the site footer', () => assert.ok(doc.querySelector('.site-footer')));
+  check('milestone figures filled from the catalogue', () => {
+    const inStock = catalogue.products.filter((p) => p.stock > 0).length;
+    assert.equal(doc.querySelector('#ms-products').textContent, `${inStock}+`);
+    assert.notEqual(doc.querySelector('#ms-brands').textContent, '—');
+  });
+}
+
+/* ================================================================= compare */
+{
+  // The home-page block selected two products for comparison.
+  console.log('');
+  console.log('compare.html');
+  const { doc } = await renderPage('compare.html');
+
+  check('comparison table rendered', () => assert.ok(doc.querySelector('.compare-table')));
+  check('one column per selected product', () =>
+    assert.equal(doc.querySelectorAll('.compare-col').length, 2));
+  check('count label updated', () =>
+    assert.match(doc.querySelector('#compare-count').textContent, /2 sản phẩm/));
+  check('page actions visible', () =>
+    assert.equal(doc.querySelector('#compare-actions').hidden, false));
+  check('the cheaper price is highlighted', () =>
+    assert.ok(doc.querySelector('.compare-table__best')));
+  check('rows cover price, rating and stock', () => {
+    const labels = [...doc.querySelectorAll('.compare-table tbody th')].map((el) =>
+      el.textContent.trim()
+    );
+    ['Giá bán', 'Đánh giá', 'Tồn kho', 'Thương hiệu'].forEach((label) =>
+      assert.ok(labels.includes(label), `missing row ${label}`));
+  });
+
+  const before = doc.querySelectorAll('.compare-col').length;
+  click(doc.querySelector('.compare-col__remove'));
+  check('removing a column updates the table', () =>
+    assert.equal(doc.querySelectorAll('.compare-col').length, before - 1));
+
+  click(doc.querySelector('#clear-compare'));
+  check('clearing shows the empty state', () =>
+    assert.ok(doc.querySelector('#compare-root .empty-state')));
+  check('tray closes when nothing is selected', () =>
+    assert.equal(doc.querySelector('.compare-bar')?.classList.contains('is-open') ?? false, false));
+}
+
+/* ===================================================================== 404 */
+{
+  console.log('');
+  console.log('404.html');
+  const { doc } = await renderPage('404.html');
+  check('404 page renders', () => assert.ok(doc.querySelector('.notfound__code')));
+  check('search form points at the shop', () =>
+    assert.equal(doc.querySelector('.notfound__search').getAttribute('action'), 'shop.html'));
+  check('still has the site header', () => assert.ok(doc.querySelector('.site-header')));
+  check('still has the site footer', () => assert.ok(doc.querySelector('.site-footer')));
 }
 
 report('pages.test.mjs');
